@@ -10,6 +10,7 @@ import { GitHubIcon } from "@/components/ui/icons";
 import { button } from "@/components/ui/styles";
 import { isPdf, useSwipe } from "@/components/ui/useSwipe";
 import Section, { ArrowIcon } from "@/components/ui/Section";
+import ProjectShowcase from "./ProjectShowcase";
 
 const FEATURED_IDS = ["datebox", "dosel", "elepad", "ai-sales-agent", "sgi", "tup", "cubesat"];
 
@@ -28,12 +29,10 @@ export default function ProjectsSection({
   onOpenProject: (project: Project) => void;
 }) {
   const [filter, setFilter] = useState<"featured" | "all">("featured");
-  const visible =
-    filter === "all"
-      ? projects
-      : FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(
-          (p): p is Project => Boolean(p),
-        );
+  const featured = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+    (p): p is Project => Boolean(p),
+  );
+  const visible = filter === "all" ? projects : featured;
   const [openId, setOpenId] = useState<string | null>(visible[0]?.id ?? null);
   const open = visible.some((p) => p.id === openId) ? openId : (visible[0]?.id ?? null);
 
@@ -41,7 +40,7 @@ export default function ProjectsSection({
     {
       value: "featured" as const,
       label: isEs ? "Destacados" : "Featured",
-      count: FEATURED_IDS.filter((id) => projects.some((p) => p.id === id)).length,
+      count: featured.length,
     },
     { value: "all" as const, label: isEs ? "Todos" : "All", count: projects.length },
   ];
@@ -112,6 +111,7 @@ export default function ProjectsSection({
           />
         ))}
       </ul>
+      <ProjectShowcase projects={featured} isEs={isEs} onOpenProject={onOpenProject} />
     </Section>
   );
 }
