@@ -45,13 +45,13 @@ export default function ProjectShowcase({
   onOpenProject: (project: Project) => void;
 }) {
   return (
-    <div className="mt-28 lg:mt-36">
+    <div className="mt-20 lg:mt-28">
       <div className="flex items-center gap-4">
         <span className="label-mono">{isEs ? "Uno por uno" : "One by one"}</span>
         <span aria-hidden="true" className="h-px flex-1 bg-rule" />
         <span className="label-mono">{String(projects.length).padStart(2, "0")}</span>
       </div>
-      <ol className="mt-14 flex flex-col gap-28 lg:mt-20 lg:gap-40">
+      <ol className="mt-10 flex flex-col gap-16 lg:mt-14 lg:gap-24">
         {projects.map((p, i) => {
           const props = { project: p, index: i, isEs, onOpen: () => onOpenProject(p) };
           const layout = LAYOUTS[p.id] ?? "browser";
@@ -112,16 +112,16 @@ function Story({
   return (
     <div className={dark ? "text-paper" : "text-ink"}>
       <p className="flex items-baseline gap-4">
-        <span className="title-display text-5xl leading-none text-accent lg:text-6xl">
+        <span className="title-display text-3xl leading-none text-accent lg:text-4xl">
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className={`label-mono ${dark ? "text-paper/60" : ""}`}>{p.subtitle}</span>
       </p>
-      <h3 className="title-display mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[0.98]">
+      <h3 className="title-display mt-4 text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1]">
         {p.title}
       </h3>
-      <p className="mt-3 text-sm font-semibold text-accent">{p.role}</p>
-      <ul className={`label-mono mt-5 flex flex-wrap gap-x-5 gap-y-1.5 ${dark ? "text-paper/60" : ""}`}>
+      <p className="mt-2 text-sm font-semibold text-accent">{p.role}</p>
+      <ul className={`label-mono mt-3 flex flex-wrap gap-x-5 gap-y-1.5 ${dark ? "text-paper/60" : ""}`}>
         {facts.map((f) => (
           <li key={String(f)} className="flex items-center gap-2">
             <span aria-hidden="true" className="h-1 w-1 rounded-full bg-current" />
@@ -129,15 +129,15 @@ function Story({
           </li>
         ))}
       </ul>
-      <p className={`mt-6 max-w-[60ch] text-[15.5px] leading-relaxed ${dark ? "text-paper/80" : "text-ink/75"}`}>
+      <p className={`mt-4 line-clamp-4 max-w-[60ch] text-[14.5px] leading-relaxed ${dark ? "text-paper/80" : "text-ink/75"}`}>
         {p.description}
       </p>
       {p.bullets.length > 0 && (
-        <ol className="mt-7 flex max-w-[60ch] flex-col gap-3">
-          {p.bullets.slice(0, 3).map((b, i) => (
+        <ol className="mt-5 flex max-w-[60ch] flex-col gap-2">
+          {p.bullets.slice(0, 2).map((b, i) => (
             <li
               key={b}
-              className={`grid grid-cols-[2rem_1fr] gap-2 border-t pt-3 text-[14.5px] leading-relaxed ${
+              className={`grid grid-cols-[1.75rem_1fr] gap-2 border-t pt-2 text-[13.5px] leading-relaxed ${
                 dark ? "border-paper/15 text-paper/80" : "border-rule text-ink/75"
               }`}
             >
@@ -147,10 +147,10 @@ function Story({
           ))}
         </ol>
       )}
-      <div className="mt-7">
-        <StackList items={p.stack} limit={8} isEs={isEs} />
+      <div className="mt-5">
+        <StackList items={p.stack} limit={6} isEs={isEs} />
       </div>
-      <div className="mt-8 flex flex-wrap items-center gap-2.5">
+      <div className="mt-6 flex flex-wrap items-center gap-2.5">
         <button type="button" onClick={onOpen} className={button.primary}>
           {isEs ? "Ver proyecto completo" : "View full project"}
           <ArrowIcon />
@@ -282,26 +282,28 @@ function Browser({
 const shotAlt = (p: Project, n: number, isEs: boolean) =>
   `${p.title}, ${isEs ? "imagen" : "image"} ${n}. ${isEs ? "Abrir el proyecto" : "Open the project"}`;
 
-/** A wide banner on top, then the story beside three staggered phones. */
+/** The story beside a banner with three staggered phones under it. */
 function BannerChapter(props: ChapterProps) {
   const { project: p, isEs, onOpen } = props;
   const [banner, ...rest] = pictures(p);
   const phones = rest.slice(0, 3);
   return (
-    <article>
-      {banner && (
-        <Shot
-          src={banner}
-          alt={shotAlt(p, 1, isEs)}
-          onOpen={onOpen}
-          sizes="(min-width: 1440px) 1300px, 94vw"
-          className="aspect-[1024/500] rounded-[26px] bg-surface shadow-lift"
-        />
-      )}
-      <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+    <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="lg:col-span-5">
         <Story {...props} />
+      </div>
+      <div className="lg:col-span-7">
+        {banner && (
+          <Shot
+            src={banner}
+            alt={shotAlt(p, 1, isEs)}
+            onOpen={onOpen}
+            sizes="(min-width: 1024px) 50vw, 92vw"
+            className="aspect-[1024/500] rounded-[22px] bg-surface shadow-lift"
+          />
+        )}
         {phones.length > 0 && (
-          <div className="grid grid-cols-3 items-start gap-3 sm:gap-5 lg:self-center">
+          <div className="mx-auto mt-5 grid max-w-[380px] grid-cols-3 items-start gap-3 sm:gap-4">
             {phones.map((src, i) => (
               <Phone
                 key={src}
@@ -309,7 +311,7 @@ function BannerChapter(props: ChapterProps) {
                 alt={shotAlt(p, i + 2, isEs)}
                 onOpen={onOpen}
                 framed={FRAMED.has(p.id)}
-                className={i === 1 ? "mt-10 sm:mt-16" : ""}
+                className={i === 1 ? "mt-5" : ""}
               />
             ))}
           </div>
@@ -374,7 +376,7 @@ function PhonesChapter(props: ChapterProps & { flip: boolean }) {
     .slice(0, 3);
   const tilt = ["-rotate-[7deg] translate-y-6", "z-10 -mx-6 sm:-mx-8", "rotate-[7deg] translate-y-6"];
   return (
-    <article className="overflow-hidden rounded-[30px] bg-ink px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+    <article className="overflow-hidden rounded-[30px] bg-ink px-6 py-10 sm:px-10 lg:px-12 lg:py-12">
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12">
         <div
           className={`flex justify-center px-6 pb-8 ${flip ? "lg:order-2" : ""}`}
@@ -386,7 +388,7 @@ function PhonesChapter(props: ChapterProps & { flip: boolean }) {
               alt={shotAlt(p, i + 1, isEs)}
               onOpen={onOpen}
               framed={FRAMED.has(p.id)}
-              className={`w-[36%] max-w-[210px] shrink-0 ${phones.length === 3 ? tilt[i] : ""}`}
+              className={`w-[34%] max-w-[170px] shrink-0 ${phones.length === 3 ? tilt[i] : ""}`}
             />
           ))}
         </div>
@@ -411,27 +413,27 @@ function CinemaChapter(props: ChapterProps) {
             alt={shotAlt(p, 1, isEs)}
             onOpen={onOpen}
             sizes="(min-width: 1440px) 1300px, 94vw"
-            className="aspect-[4/3] sm:aspect-[16/8]"
+            className="aspect-[4/3] sm:aspect-[21/9]"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
           />
           <p className="pointer-events-none absolute inset-x-6 bottom-6 flex items-end justify-between gap-6 text-white sm:inset-x-10 sm:bottom-9">
-            <span className="title-display text-[clamp(2rem,6vw,5.5rem)] leading-[0.9]">{p.title}</span>
-            <span className="title-display hidden text-6xl leading-none opacity-80 sm:block">
+            <span className="title-display text-[clamp(2rem,5vw,4rem)] leading-[0.9]">{p.title}</span>
+            <span className="title-display hidden text-5xl leading-none opacity-80 sm:block">
               {String(index + 1).padStart(2, "0")}
             </span>
           </p>
         </div>
       )}
-      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+      <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
           <Story {...props} />
         </div>
         {rest.length > 0 && (
-          <div className="grid content-start gap-4 lg:col-span-5">
-            {rest.slice(0, 2).map((src, i) => (
+          <div className="grid content-center gap-4 lg:col-span-5">
+            {rest.slice(0, 1).map((src, i) => (
               <Shot
                 key={src}
                 src={src}
