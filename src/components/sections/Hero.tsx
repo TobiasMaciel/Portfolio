@@ -98,7 +98,7 @@ export default function Hero({
         <a href="#inicio" className="label-mono text-ink">
           TM <span className="text-muted">— Portfolio {new Date().getFullYear()}</span>
         </a>
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden items-center gap-6 xl:flex">
           {nav.map((item, i) => (
             <li key={item.id}>
               <a
@@ -122,7 +122,7 @@ export default function Hero({
       <div className="relative flex flex-1 flex-col px-6 pb-10 sm:px-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,36vw)_minmax(0,1fr)] lg:items-end lg:gap-8 lg:px-16 lg:pb-[clamp(32px,8svh,96px)] xl:px-20">
       {/* The keychain hangs in the middle column, full height. */}
       <motion.div
-        className="relative -mx-6 h-[56svh] min-h-[380px] sm:-mx-10 lg:col-start-2 lg:row-start-1 lg:-mx-[9vw] lg:h-full lg:min-h-[540px] lg:self-stretch"
+        className="relative -mx-6 h-[62svh] min-h-[420px] max-h-[640px] lg:max-h-none sm:-mx-10 lg:col-start-2 lg:row-start-1 lg:-mx-[9vw] lg:h-full lg:min-h-[540px] lg:self-stretch"
         {...(reduceMotion
           ? {}
           : {
