@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Download, Eye } from "lucide-react";
 import { scrollToId } from "@/components/fx/lenisStore";
 import Section from "@/components/ui/Section";
@@ -164,7 +164,8 @@ function HopWords({ text }: { text: string }) {
   return (
     <span aria-hidden="true">
       {text.split(" ").map((word, w, all) => (
-        <span key={w} className="inline-block whitespace-nowrap">
+        <Fragment key={w}>
+          <span className="inline-block whitespace-nowrap">
           {[...word].map((ch, i) => (
             <span
               key={i}
@@ -179,8 +180,10 @@ function HopWords({ text }: { text: string }) {
               {ch}
             </span>
           ))}
+          </span>
+          {/* Outside the inline-block, or the space collapses away. */}
           {w < all.length - 1 && " "}
-        </span>
+        </Fragment>
       ))}
     </span>
   );
