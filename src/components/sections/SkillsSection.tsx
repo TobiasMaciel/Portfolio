@@ -1,17 +1,28 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Briefcase, Rocket } from "lucide-react";
 import type { ExperienceItem, Project } from "@/types";
-import ScrollIn from "@/components/fx/ScrollIn";
-import Section, { CornerGlow } from "@/components/ui/Section";
-import { card } from "@/components/ui/styles";
-import Tooltip from "@/components/ui/Tooltip";
+import Section from "@/components/ui/Section";
 import TechIcon from "@/components/ui/TechIcon";
-import { getTechIcon, isDarkHex } from "@/components/ui/techIcons";
+import { getTechIcon } from "@/components/ui/techIcons";
 import { scrollToId } from "@/components/fx/lenisStore";
 import { useLanguage } from "@/context/LanguageContext";
 import portfolioData from "@/data";
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
+interface Tile {
+  name: string;
+  family: number;
+  n: number;
+}
+
+/**
+ * The stack as an inventory: one numbered tile per technology, filters by
+ * family, and an inspector that shows where each one was used.
+ */
 export default function SkillsSection({
   projects,
   experiences,
@@ -22,172 +33,183 @@ export default function SkillsSection({
   onOpenProject: (project: Project) => void;
 }) {
   const { isEs, language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const { categories, languages } = portfolioData.skills;
+  const [family, setFamily] = useState<number | null>(0);
 
-  const usageOf = (skill: string) => ({
+  const tiles = useMemo<Tile[]>(() => {
+    let n = 0;
+    return categories.flatMap((c, family) => c.tags.map((name) => ({ name, family, n: ++n })));
+  }, [categories]);
+  const [active, setActive] = useState<Tile>(tiles[0]);
+  // Only one family is on show at a time, so the grid stays short.
+  const shown = family === null ? tiles : tiles.filter((t) => t.family === family);
+  const pick = (f: number | null) => {
+    setFamily(f);
+    const first = f === null ? tiles[0] : tiles.find((t) => t.family === f);
+    if (first) setActive(first);
+  };
+
+  const usage = (skill: string) => ({
     exps: experiences.filter((e) => e.stack.includes(skill)),
     projs: projects.filter((p) => p.stack.includes(skill)),
   });
 
-  const usageTooltip = (skill: string) => {
-    const { exps, projs } = usageOf(skill);
-    if (exps.length === 0 && projs.length === 0) {
-      return (
-        <span className="opacity-70">
-          {isEs ? "Uso general / transversal" : "General / cross-functional"}
-        </span>
-      );
-    }
-    const link =
-      "flex w-full items-center gap-1.5 truncate text-left text-[11px] transition-colors hover:text-tip-accent cursor-pointer";
-    return (
-      <span className="flex min-w-[170px] flex-col gap-2.5 py-0.5">
-        {exps.length > 0 && (
-          <span>
-            <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold text-tip-accent">
-              <Briefcase size={12} aria-hidden="true" />
-              {isEs ? "Experiencia" : "Experience"}
-            </span>
-            {exps.map((e) => (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => scrollToId(`experience-${e.id}`)}
-                className={link}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1 w-1 shrink-0 rounded-full bg-brand"
-                />
-                {e.company}
-              </button>
-            ))}
-          </span>
-        )}
-        {projs.length > 0 && (
-          <span>
-            <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold text-tip-green">
-              <Rocket size={12} aria-hidden="true" />
-              {isEs ? "Proyectos" : "Projects"}
-            </span>
-            {projs.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onOpenProject(p)}
-                className={link}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1 w-1 shrink-0 rounded-full bg-tip-green"
-                />
-                {p.title}
-              </button>
-            ))}
-          </span>
-        )}
-      </span>
-    );
-  };
-
-  const usageLabel = (skill: string) => {
-    const { exps, projs } = usageOf(skill);
-    const n = exps.length + projs.length;
-    if (n === 0) return isEs ? "Transversal" : "General";
-    return isEs
-      ? `${n} ${n === 1 ? "uso" : "usos"}`
-      : `${n} ${n === 1 ? "use" : "uses"}`;
-  };
+  const { exps, projs } = usage(active.name);
+  const icon = getTechIcon(active.name);
+  const tint = icon ? `#${icon.hex}` : "var(--accent)";
 
   return (
     <Section
       id="habilidades"
-      title={isEs ? "Tecnologías" : "Technologies"}
+      index={4}
+      label={isEs ? "Tecnologías" : "Technologies"}
+      title={
+        isEs ? (
+          <>
+            El inventario <em>de mi stack</em>
+          </>
+        ) : (
+          <>
+            The inventory <em>of my stack</em>
+          </>
+        )
+      }
       intro={
         isEs
-          ? "Pasá el cursor sobre una tecnología para ver dónde la usé."
-          : "Hover a technology to see where I used it."
+          ? `${tiles.length} tecnologías agrupadas en ${categories.length} familias.`
+          : `${tiles.length} technologies grouped into ${categories.length} families.`
+      }
+      note={
+        isEs
+          ? "Pasá el cursor o enfocá una ficha para ver dónde la usé"
+          : "Hover or focus a tile to see where I used it"
       }
     >
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {categories.map((cat, ci) => (
-          <ScrollIn
-            key={cat.label.en}
-            // Left column from the left, middle from below, right from the right
-            x={[-90, 0, 90][ci % 3]}
-            y={ci % 3 === 1 ? 70 : 30}
-            className={spanFor(ci, categories.length)}
-          >
-            <div className={`${card} h-full p-5`}>
-              <CornerGlow />
-              <div className="relative z-10">
-                <h3 className="mb-4 flex items-center gap-3 text-sm font-bold">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      backgroundColor: cat.color,
-                      boxShadow: `0 0 8px ${cat.color}80`,
-                    }}
-                  />
-                  {cat.label[language]}
-                  <span className="text-xs font-medium text-muted">
-                    {cat.tags.length}
-                  </span>
-                </h3>
-                <ul className="flex flex-wrap gap-1.5">
-                  {cat.tags.map((skill) => {
-                    const icon = getTechIcon(skill);
-                    const hex = icon ? `#${icon.hex}` : cat.color;
-                    const darkHex =
-                      icon && isDarkHex(icon.hex) ? "var(--ink)" : hex;
-                    return (
-                      <li key={skill}>
-                        <Tooltip content={usageTooltip(skill)}>
-                          <button
-                            type="button"
-                            title={usageLabel(skill)}
-                            style={
-                              {
-                                "--tech": hex,
-                                "--tech-dark": darkHex,
-                              } as React.CSSProperties
-                            }
-                            className="group/tile inline-flex cursor-default items-center gap-1.5 rounded-full border border-rule bg-paper/50 py-1.5 pl-2 pr-3 text-xs font-semibold text-ink/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--tech)] hover:shadow-[0_8px_22px_-12px_var(--tech)] dark:hover:border-[color:var(--tech-dark)]"
-                          >
-                            <TechIcon
-                              name={skill}
-                              size={14}
-                              className="text-muted transition-colors duration-300 group-hover/tile:text-[var(--tech)] dark:group-hover/tile:text-[var(--tech-dark)]"
-                            />
-                            {skill}
-                          </button>
-                        </Tooltip>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
-          </ScrollIn>
-        ))}
+      {/* Family filters */}
+      <div role="group" aria-label={isEs ? "Filtrar por familia" : "Filter by family"} className="mb-6 flex flex-wrap gap-2">
+        {[null, ...categories.map((_, i) => i)].map((f) => {
+          const pressed = family === f;
+          const label = f === null ? (isEs ? "Todas" : "All") : categories[f].label[language];
+          const count = f === null ? tiles.length : categories[f].tags.length;
+          return (
+            <button
+              key={f ?? "all"}
+              type="button"
+              aria-pressed={pressed}
+              onClick={() => pick(f)}
+              className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-all duration-500 ease-soft cursor-pointer ${
+                pressed ? "bg-ink text-paper" : "bg-surface text-ink/80 shadow-hair hover:text-ink"
+              }`}
+            >
+              {label}
+              <small className="font-mono text-[10.5px] opacity-60">{count}</small>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-rule pt-6">
-        <span className="mr-2 text-sm font-semibold">
-          {isEs ? "Idiomas" : "Languages"}
-        </span>
-        {languages.map((lang) => (
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <ul key={family ?? "all"} className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-8">
+          {shown.map((t, i) => {
+            const isActive = active.name === t.name;
+            return (
+              <motion.li
+                key={t.name}
+                {...(reduceMotion
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 14, scale: 0.94 },
+                      whileInView: { opacity: 1, y: 0, scale: 1 },
+                      viewport: { once: true, margin: "0px" },
+                      transition: { duration: 0.6, ease, delay: Math.min(i * 0.02, 0.4) },
+                    })}
+              >
+                <button
+                  type="button"
+                  onMouseEnter={() => setActive(t)}
+                  onFocus={() => setActive(t)}
+                  onClick={() => setActive(t)}
+                  aria-pressed={isActive}
+                  className={`group flex aspect-[1/1.08] w-full flex-col justify-between overflow-hidden rounded-[14px] p-2.5 text-left transition-all duration-500 ease-soft cursor-pointer ${
+                    isActive ? "bg-ink text-paper" : "bg-surface text-ink shadow-hair hover:-translate-y-0.5"
+                  }`}
+                >
+                  <span className="flex items-start justify-between">
+                    <span className="font-mono text-[10px] opacity-55">{String(t.n).padStart(2, "0")}</span>
+                    <TechIcon name={t.name} size={16} className={isActive ? "" : "opacity-70"} />
+                  </span>
+                  <span className="text-[22px] font-bold leading-none tracking-[-0.04em]">{symbol(t.name)}</span>
+                  <span className="truncate text-[10.5px] font-medium opacity-75">{t.name}</span>
+                </button>
+              </motion.li>
+            );
+          })}
+        </ul>
+
+        {/* Inspector */}
+        <aside
+          aria-live="polite"
+          className="relative overflow-hidden rounded-[22px] bg-surface p-6 shadow-hair lg:sticky lg:top-28"
+        >
           <span
-            key={lang.name.en}
-            className="flex items-center gap-2 rounded-full border border-rule bg-surface/60 px-4 py-2"
-          >
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-25 blur-3xl transition-colors duration-700"
+            style={{ background: tint }}
+          />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active.name}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease }}
+              className="relative"
+            >
+              <div className="flex items-center justify-between">
+                <span className="grid h-16 w-16 place-items-center rounded-[18px] bg-paper shadow-hair">
+                  <TechIcon name={active.name} size={30} />
+                </span>
+                <span className="font-mono text-xs text-muted">#{String(active.n).padStart(2, "0")}</span>
+              </div>
+              <h3 className="mt-5 text-2xl font-bold tracking-[-0.03em]">{active.name}</h3>
+              <p className="label-mono mt-1">{categories[active.family].label[language]}</p>
+
+              <div className="mt-6 space-y-5 border-t border-rule pt-5">
+                {exps.length === 0 && projs.length === 0 && (
+                  <p className="text-sm text-muted">
+                    {isEs ? "Uso general / transversal" : "General / cross-functional"}
+                  </p>
+                )}
+                {exps.length > 0 && (
+                  <UsageList
+                    icon={<Briefcase size={12} aria-hidden="true" />}
+                    title={isEs ? "Experiencia" : "Experience"}
+                    items={exps.map((e) => ({ key: e.id, label: e.company, onClick: () => scrollToId(`experience-${e.id}`) }))}
+                  />
+                )}
+                {projs.length > 0 && (
+                  <UsageList
+                    icon={<Rocket size={12} aria-hidden="true" />}
+                    title={isEs ? "Proyectos" : "Projects"}
+                    items={projs.map((p) => ({ key: p.id, label: p.title, onClick: () => onOpenProject(p) }))}
+                  />
+                )}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </aside>
+      </div>
+
+      {/* Spoken languages */}
+      <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-rule pt-6">
+        <span className="label-mono mr-2">{isEs ? "Idiomas" : "Languages"}</span>
+        {languages.map((lang) => (
+          <span key={lang.name.en} className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 shadow-hair">
             <span className="text-sm font-semibold">
               <span aria-hidden="true">{lang.flag}</span> {lang.name[language]}
             </span>
-            <span className="text-xs font-medium text-muted">
-              {lang.level[language]}
-            </span>
+            <span className="font-mono text-[11px] text-muted">{lang.level[language]}</span>
           </span>
         ))}
       </div>
@@ -195,10 +217,45 @@ export default function SkillsSection({
   );
 }
 
-/** The last card stretches to fill an incomplete row (2 columns on md, 3 on lg). */
-function spanFor(index: number, total: number) {
-  if (index !== total - 1) return "";
-  const md = total % 2 === 1 ? "md:col-span-2" : "";
-  const lg = total % 3 === 2 ? "lg:col-span-2" : total % 3 === 1 ? "lg:col-span-3" : "lg:col-span-1";
-  return `${md} ${lg}`;
+function UsageList({
+  icon,
+  title,
+  items,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  items: { key: string; label: string; onClick: () => void }[];
+}) {
+  return (
+    <div>
+      <p className="label-mono mb-2 flex items-center gap-1.5">
+        {icon}
+        {title} · {items.length}
+      </p>
+      <ul>
+        {items.map((it) => (
+          <li key={it.key}>
+            <button
+              type="button"
+              onClick={it.onClick}
+              className="group flex w-full items-center justify-between gap-3 border-t border-rule py-2 text-left text-sm font-medium transition-colors hover:text-accent cursor-pointer"
+            >
+              <span className="truncate">{it.label}</span>
+              <span aria-hidden="true" className="transition-transform duration-500 ease-soft group-hover:translate-x-1">
+                →
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Two-letter symbol for a tile, like an element in a periodic table. */
+function symbol(name: string) {
+  const words = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/);
+  if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
+  const w = words[0] || name;
+  return w[0].toUpperCase() + (w.slice(1).match(/[a-z0-9]/i)?.[0] ?? "").toLowerCase();
 }
