@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { scrollToId } from "@/components/fx/lenisStore";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -24,6 +24,7 @@ export default function SectionNav() {
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll();
 
   // Show once the hero has left the screen
   useEffect(() => {
@@ -89,12 +90,17 @@ export default function SectionNav() {
           // Desktop: centred.
           className="fixed left-4 right-[9.5rem] top-4 z-50 sm:right-[11rem] sm:top-8 lg:left-1/2 lg:right-auto lg:-translate-x-1/2"
         >
-          <div className="flex w-fit max-w-full items-center rounded-full border border-rule bg-surface/75 p-1 shadow-lg shadow-black/10 backdrop-blur-md">
+          <div className="relative flex w-fit max-w-full items-center overflow-hidden rounded-full bg-surface/80 p-1 shadow-hair backdrop-blur-md">
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+              style={{ scaleX: scrollYProgress }}
+            />
             <ul
               ref={listRef}
               className="flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {SECTIONS.map((s) => {
+              {SECTIONS.map((s, i) => {
                 const isActive = active === s.id;
                 return (
                   <li key={s.id} data-id={s.id} className="shrink-0">
@@ -106,17 +112,22 @@ export default function SectionNav() {
                       }}
                       aria-current={isActive ? "location" : undefined}
                       className={`relative flex h-9 items-center rounded-full px-3.5 text-sm font-semibold transition-colors ${
-                        isActive ? "text-accent" : "text-muted hover:text-ink"
+                        isActive ? "text-ink" : "text-muted hover:text-ink"
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="section-nav-active"
-                          className="absolute inset-0 rounded-full bg-brand/15"
+                          className="absolute inset-0 rounded-full bg-ink/[0.07]"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
-                      <span className="relative">{t(s.key)}</span>
+                      <span className="relative">
+                        <span className="mr-1.5 font-mono text-[10px] opacity-50">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {t(s.key)}
+                      </span>
                     </a>
                   </li>
                 );

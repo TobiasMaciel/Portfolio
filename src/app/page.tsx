@@ -12,9 +12,7 @@ import {
 } from "@/data/content";
 import type { ExperienceItem, Project } from "@/types";
 import CaseStudy, { type CaseDetail } from "@/components/case/CaseStudy";
-import CursorGlow from "@/components/CursorGlow";
 import SmoothScroll from "@/components/fx/SmoothScroll";
-import GridWarpBackground from "@/components/GridWarpBackground";
 import Loader from "@/components/Loader";
 import SectionNav from "@/components/SectionNav";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -55,8 +53,6 @@ export default function Home() {
     <div className="relative min-h-screen overflow-x-clip transition-colors duration-700">
       <Loader />
       <SmoothScroll />
-      <GridWarpBackground />
-      <CursorGlow />
 
       <div className="fixed right-4 top-4 z-50 flex items-center gap-1 rounded-full border border-rule bg-surface/70 px-1.5 py-1 shadow-lg shadow-black/5 backdrop-blur-md sm:right-8 sm:top-8">
         <LanguageToggle />
@@ -66,9 +62,14 @@ export default function Home() {
 
       <SectionNav />
 
-      <Hero onOpenCV={openCV} />
+      <Hero
+        projects={projects}
+        experiences={experiences}
+        onOpenCV={openCV}
+        onOpenProject={openProject}
+      />
 
-      <main className="relative z-10 space-y-32 px-6 pb-40 pt-12 sm:px-10 lg:px-16 lg:pt-0 xl:px-20">
+      <main className="relative z-10 mx-auto max-w-[1440px] space-y-40 px-6 pb-40 pt-24 sm:px-10 lg:px-16 lg:pt-32 xl:px-20">
         <ExperienceSection
           experiences={experiences}
           projects={projects}
