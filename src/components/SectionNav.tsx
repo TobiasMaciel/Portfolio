@@ -25,6 +25,16 @@ export default function SectionNav() {
   const [active, setActive] = useState<string | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const { scrollYProgress } = useScroll();
+  // On phones the menu docks at the bottom, clear of the language and theme
+  // controls, so it slides up instead of down.
+  const [docked, setDocked] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setDocked(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   // Show once the hero has left the screen
   useEffect(() => {
@@ -82,13 +92,13 @@ export default function SectionNav() {
       {visible && (
         <motion.nav
           aria-label={isEs ? "Secciones" : "Sections"}
-          initial={{ y: -80, opacity: 0 }}
+          initial={{ y: docked ? 80 : -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -80, opacity: 0 }}
+          exit={{ y: docked ? 80 : -80, opacity: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          // Phones: from the left edge up to the language/theme controls.
-          // Desktop: centred.
-          className="fixed left-4 right-[9.5rem] top-4 z-50 sm:right-[11rem] sm:top-8 lg:left-1/2 lg:right-auto lg:-translate-x-1/2"
+          // Phones: centred at the bottom, like a tab bar. Tablets: from the left
+          // edge up to the language/theme controls. Desktop: centred on top.
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex justify-center sm:inset-x-auto sm:bottom-auto sm:left-4 sm:right-[11rem] sm:top-8 sm:block lg:left-1/2 lg:right-auto lg:-translate-x-1/2"
         >
           <div className="relative flex w-fit max-w-full items-center overflow-hidden rounded-full bg-surface/80 p-1 shadow-hair backdrop-blur-md">
             <motion.span
