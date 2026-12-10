@@ -1,9 +1,8 @@
 import TechIcon from "./TechIcon";
 
 const tones = {
-  neutral:
-    "border-rule bg-surface/60 text-muted group-hover:border-brand/30 group-hover:text-accent",
-  accent: "border-brand/25 bg-brand/10 text-accent",
+  neutral: "bg-surface text-muted shadow-hair group-hover:text-ink",
+  accent: "bg-accent/8 text-accent shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_25%,transparent)]",
 };
 
 export default function Chip({
@@ -18,7 +17,7 @@ export default function Chip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-500 ease-soft ${tones[tone]}`}
     >
       {icon && <TechIcon name={icon} size={12} className="opacity-80" />}
       {children}

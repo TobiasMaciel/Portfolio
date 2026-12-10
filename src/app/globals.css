@@ -12,31 +12,38 @@
  * --tip-*   colours inside tooltips, which invert against the theme
  */
 :root {
-  --paper: #e4e4e7;
-  --surface: #ffffff;
-  --ink: #18181b;
-  --muted: #52525b;
-  --rule: #c4c4cc;
-  --line: #7f7f89;
-  --brand: #0e7490;
-  --accent: #155e75;
+  --paper: #f3f1ec;
+  --surface: #fbfaf7;
+  --ink: #141414;
+  --muted: #5c5a55;
+  --rule: #dcd9d2;
+  --line: #8d8a83;
+  --brand: #2b3fd6;
+  --accent: #2b3fd6;
   --on-accent: #ffffff;
-  --tip-accent: #22d3ee;
-  --tip-green: #34d399;
+  --tip-accent: #a9b4ff;
+  --tip-green: #9fd8b5;
+  --mustard: #d9b26b;
+  /* 1px outline drawn as a shadow, so it never shifts layout */
+  --hair: inset 0 0 0 1px color-mix(in oklab, var(--ink) 11%, transparent);
+  --lift: 0 40px 80px -40px rgb(17 17 17 / 0.28), 0 16px 32px -20px rgb(17 17 17 / 0.14);
 }
 
 .dark {
-  --paper: #0a0a0b;
-  --surface: #18181b;
-  --ink: #f4f4f5;
-  --muted: #a1a1aa;
-  --rule: #303036;
-  --line: #66666f;
-  --brand: #6fb3c2;
-  --accent: #6fb3c2;
-  --on-accent: #0a0a0b;
-  --tip-accent: #155e75;
-  --tip-green: #047857;
+  --paper: #121212;
+  --surface: #1b1b1d;
+  --ink: #efede8;
+  --muted: #a3a29c;
+  --rule: #2f2f33;
+  --line: #6b6a66;
+  --brand: #7f8fff;
+  --accent: #a3afff;
+  --on-accent: #121212;
+  --tip-accent: #2b3fd6;
+  --tip-green: #1f7a4d;
+  --mustard: #d9b26b;
+  --hair: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+  --lift: 0 40px 80px -40px rgb(0 0 0 / 0.6), 0 16px 32px -20px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
@@ -51,9 +58,16 @@
   --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-mustard: var(--mustard);
+  --shadow-hair: var(--hair);
+  --shadow-lift: var(--hair), var(--lift);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* One curve for every transition on the site */
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Type scale: body 16px, then a fourth-based ladder up to the display size */
   --text-display: clamp(2.75rem, 1.9rem + 2.6vw, 4.5rem);
@@ -141,4 +155,94 @@ body {
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;
+}
+
+/* In the components layer so utilities (leading-*, text-*) can override them */
+@layer components {
+/* Section title: tight, heavy sans with an optional italic serif word (<em>) */
+.title-display {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.title-display em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+/* Small uppercase mono label */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+}
+
+/* Cover: the name drawn as an outline that tightens into place */
+.hero-ghost {
+  -webkit-text-stroke: 1.4px color-mix(in oklab, var(--accent) 45%, transparent);
+  animation: ghost-in 1.8s var(--ease-soft) both 0.1s;
+}
+@keyframes ghost-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.02em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.05em;
+  }
+}
+
+/* Scroll cue: a drop running down a thin line */
+.hero-drip {
+  animation: drip 1.8s var(--ease-soft) infinite;
+}
+@keyframes drip {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
+/* Contact: letters hop under the pointer */
+.hop-char.is-hopping {
+  animation: hop 0.62s var(--ease-soft);
+}
+@keyframes hop {
+  0% { transform: none; }
+  35% { transform: translateY(-0.16em); }
+  65% { transform: translateY(0.03em); }
+  100% { transform: none; }
+}
+
+/* Contact: underline that wipes away on hover */
+.contact-mail {
+  background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.6s var(--ease-soft);
+}
+.contact-mail:hover {
+  background-size: 0 2px;
+  background-position: 100% 100%;
+}
+
+/* Contact: the seal spins slowly, faster on hover */
+.contact-badge {
+  animation: spin 22s linear infinite;
+}
+a:hover > .contact-badge {
+  animation-duration: 8s;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }

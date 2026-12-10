@@ -241,7 +241,7 @@ function Facts({
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-serif text-3xl font-bold tracking-tight md:text-4xl">
+    <h2 className="text-3xl md:text-4xl title-display">
       {children}
     </h2>
   );
@@ -284,7 +284,7 @@ function NextLink({
       >
         <span className="text-sm font-semibold text-muted">{label}</span>
         <span className="mt-3 flex items-end justify-between gap-6">
-          <span className="font-serif text-4xl font-bold leading-[1.05] tracking-tight transition-colors group-hover:text-accent md:text-6xl">
+          <span className="text-4xl leading-[1.05] transition-colors group-hover:text-accent md:text-6xl title-display">
             {title}
           </span>
           <span className="mb-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line/50 transition-all duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-on-accent">
@@ -329,7 +329,7 @@ function ProjectCase({
         <p className="text-sm font-semibold text-accent">{p.period}</p>
         <h1
           id={titleId}
-          className="mt-4 max-w-[20ch] font-serif text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl"
+          className="mt-4 max-w-[20ch] text-5xl leading-[1.02] md:text-7xl title-display"
         >
           {p.title}
         </h1>
@@ -561,7 +561,7 @@ function ExperienceCase({
         <p className="text-sm font-semibold text-accent">{e.period}</p>
         <h1
           id={titleId}
-          className="mt-4 max-w-[20ch] font-serif text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl"
+          className="mt-4 max-w-[20ch] text-5xl leading-[1.02] md:text-7xl title-display"
         >
           {e.company}
         </h1>
@@ -600,7 +600,7 @@ function ExperienceCase({
                 <dt className="mt-3 text-sm leading-snug text-muted">
                   {h.label}
                 </dt>
-                <dd className="font-serif text-3xl font-bold leading-tight tracking-tight text-accent md:text-4xl">
+                <dd className="text-3xl leading-tight text-accent md:text-4xl title-display">
                   {h.value}
                 </dd>
               </div>
@@ -664,7 +664,7 @@ function ExperienceCase({
                       <span className="text-xs font-semibold text-accent">
                         {p.period}
                       </span>
-                      <span className="mt-2 font-serif text-2xl font-bold leading-tight transition-colors group-hover:text-accent">
+                      <span className="mt-2 text-2xl leading-tight transition-colors group-hover:text-accent title-display">
                         {p.title}
                       </span>
                       <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">

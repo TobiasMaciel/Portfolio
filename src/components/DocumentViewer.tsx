@@ -59,7 +59,7 @@ export default function DocumentViewer({
             {isEs ? "Volver" : "Back"}
           </button>
           <div className="min-w-0 text-center">
-            <h2 id={titleId} className="truncate font-serif text-lg font-bold leading-tight">
+            <h2 id={titleId} className="truncate text-lg leading-tight title-display">
               {title}
             </h2>
             {subtitle && <p className="truncate text-xs font-medium text-muted">{subtitle}</p>}
