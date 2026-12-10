@@ -184,26 +184,29 @@ function Cartridge({
         }`}
       >
         <div className="min-h-0 overflow-hidden lg:h-full">
-          <div className="m-2.5 mt-0 grid overflow-hidden rounded-[16px] bg-paper text-ink lg:m-0 lg:h-full lg:min-w-[640px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <div className="flex min-h-0 flex-col p-6 lg:overflow-y-auto lg:p-8 xl:p-10">
-              <p className="label-mono flex items-center justify-between gap-4">
-                <span>
-                  {num} / {String(total).padStart(2, "0")}
-                </span>
-                <span>{p.period}</span>
-              </p>
-              <h3 className="title-display mt-5 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.02]">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-sm font-semibold text-accent">{p.role}</p>
-              {p.subtitle && p.subtitle !== p.title && (
-                <p className="label-mono mt-1">{p.subtitle}</p>
-              )}
-              <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink/75">{p.summary}</p>
-              <div className="mt-5">
-                <StackList items={p.stack} limit={6} isEs={isEs} />
+          <div className="m-2.5 mt-0 grid overflow-hidden rounded-[16px] bg-paper text-ink lg:m-0 lg:h-full lg:min-w-[540px] xl:min-w-[640px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            <div className="flex min-h-0 flex-col">
+              {/* Text scrolls if it runs long; the actions below stay in view. */}
+              <div className="min-h-0 flex-1 px-6 pt-6 lg:overflow-y-auto lg:px-8 lg:pt-8 xl:px-10 xl:pt-10">
+                <p className="label-mono flex items-center justify-between gap-4">
+                  <span>
+                    {num} / {String(total).padStart(2, "0")}
+                  </span>
+                  <span>{p.period}</span>
+                </p>
+                <h3 className="title-display mt-5 text-[clamp(1.75rem,2.3vw,2.25rem)] leading-[1.02]">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-sm font-semibold text-accent">{p.role}</p>
+                {p.subtitle && p.subtitle !== p.title && (
+                  <p className="label-mono mt-1">{p.subtitle}</p>
+                )}
+                <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink/75">{p.summary}</p>
+                <div className="mt-5 pb-2">
+                  <StackList items={p.stack} limit={6} isEs={isEs} />
+                </div>
               </div>
-              <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
+              <div className="flex flex-wrap items-center gap-2.5 p-6 pt-5 lg:px-8 lg:pb-8 xl:px-10 xl:pb-10">
                 <button type="button" onClick={onOpen} className={button.primary}>
                   {isEs ? "Ver proyecto" : "View project"}
                   <ArrowIcon />
