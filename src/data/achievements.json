@@ -27,9 +27,18 @@
       "en": "With Sunline, a tool to choose lunar landing sites and dates at the Moon's south pole over real terrain."
     },
     "photos": [
-      "/proyectos/sunline/sunline-1.webp"
+      "/logros/nasa-space-apps-2026/0.webp",
+      "/logros/nasa-space-apps-2026/1.webp",
+      "/logros/nasa-space-apps-2026/2.webp"
     ],
-    "isAchievement": true
+    "isAchievement": true,
+    "link": {
+      "url": "https://www.spaceappschallenge.org/2026/find-a-team/asymmetric/",
+      "label": {
+        "es": "Ver en NASA Space Apps",
+        "en": "View on NASA Space Apps"
+      }
+    }
   },
   {
     "id": "neatech-2026",

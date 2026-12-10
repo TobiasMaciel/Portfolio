@@ -72,6 +72,7 @@ export function getAchievements(lang: Language): AchievementItem[] {
     description: a.description[lang],
     file: a.file ? withBasePath(a.file) : undefined,
     photos: a.photos?.map(withBasePath),
+    link: "link" in a && a.link ? { url: a.link.url, label: a.link.label[lang] } : undefined,
     isAchievement: Boolean(a.isAchievement),
   }));
 }

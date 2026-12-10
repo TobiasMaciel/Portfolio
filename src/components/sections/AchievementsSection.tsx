@@ -11,7 +11,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Eye } from "lucide-react";
+import { ArrowUpRight, Eye } from "lucide-react";
 import type { AchievementItem } from "@/types";
 import Lightbox from "@/components/Lightbox";
 import { SectionHeader } from "@/components/ui/Section";
@@ -221,6 +221,17 @@ function Card({
               <Eye size={14} aria-hidden="true" />
               {isEs ? `Ver ${kind.toLowerCase()}` : `View ${kind.toLowerCase()}`}
             </button>
+          )}
+          {a.link && (
+            <a
+              href={a.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${button.soft} ml-2 mt-4`}
+            >
+              {a.link.label}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           )}
         </div>
         <p

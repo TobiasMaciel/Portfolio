@@ -86,5 +86,7 @@ export interface AchievementItem {
   description: string;
   file?: string;
   photos?: string[];
+  /** Official page where the result can be checked. */
+  link?: { url: string; label: string };
   isAchievement: boolean;
 }
