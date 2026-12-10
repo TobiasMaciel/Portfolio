@@ -13,16 +13,16 @@ type Layout = "banner" | "browser" | "phones" | "cinema";
 
 /** How each featured project is shown, picked to suit its screenshots. */
 const LAYOUTS: Record<string, Layout> = {
-  checkpnt: "banner",
-  sunline: "cinema",
   muro: "browser",
-  datebox: "phones",
+  sunline: "cinema",
+  checkpnt: "phones",
   dosel: "browser",
+  datebox: "banner",
   elepad: "phones",
-  "ai-sales-agent": "phones",
-  sgi: "browser",
-  tup: "browser",
   cubesat: "cinema",
+  sgi: "browser",
+  "ai-sales-agent": "phones",
+  tup: "browser",
 };
 
 /** Projects whose phone screenshots already come inside a device frame. */
@@ -368,9 +368,10 @@ function BrowserChapter(props: ChapterProps & { flip: boolean }) {
 /** A dark plate with a fan of phones on one side and the story on the other. */
 function PhonesChapter(props: ChapterProps & { flip: boolean }) {
   const { project: p, isEs, onOpen, flip } = props;
-  const all = pictures(p);
-  // A wide banner first is left for the case study.
-  const phones = (FRAMED.has(p.id) ? all.slice(1) : all).slice(0, 3);
+  // Wide banners stay for the case study: only screens go in the phones.
+  const phones = pictures(p)
+    .filter((src) => !src.includes("banner"))
+    .slice(0, 3);
   const tilt = ["-rotate-[7deg] translate-y-6", "z-10 -mx-6 sm:-mx-8", "rotate-[7deg] translate-y-6"];
   return (
     <article className="overflow-hidden rounded-[30px] bg-ink px-6 py-12 sm:px-10 lg:px-14 lg:py-16">

@@ -1,21 +1,5 @@
 [
   {
-    "id": "nasa-space-apps-2026",
-    "year": "2026",
-    "title": {
-      "es": "Nominación global en la NASA Space Apps Challenge 2026",
-      "en": "Global nominee at the NASA Space Apps Challenge 2026"
-    },
-    "description": {
-      "es": "Con Sunline, una herramienta para elegir sitios y fechas de alunizaje en el polo sur de la Luna sobre el relieve real.",
-      "en": "With Sunline, a tool to choose lunar landing sites and dates at the Moon's south pole over real terrain."
-    },
-    "photos": [
-      "/proyectos/sunline/sunline-1.webp"
-    ],
-    "isAchievement": true
-  },
-  {
     "id": "flat-2026",
     "year": "2026",
     "title": {
@@ -28,6 +12,22 @@
     },
     "photos": [
       "/logros/flat-2026/1.webp"
+    ],
+    "isAchievement": true
+  },
+  {
+    "id": "nasa-space-apps-2026",
+    "year": "2026",
+    "title": {
+      "es": "Nominación global en la NASA Space Apps Challenge 2026",
+      "en": "Global nominee at the NASA Space Apps Challenge 2026"
+    },
+    "description": {
+      "es": "Con Sunline, una herramienta para elegir sitios y fechas de alunizaje en el polo sur de la Luna sobre el relieve real.",
+      "en": "With Sunline, a tool to choose lunar landing sites and dates at the Moon's south pole over real terrain."
+    },
+    "photos": [
+      "/proyectos/sunline/sunline-1.webp"
     ],
     "isAchievement": true
   },

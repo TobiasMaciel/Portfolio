@@ -1,5 +1,120 @@
 [
   {
+    "id": "muro",
+    "period": {
+      "es": "Noviembre 2026",
+      "en": "November 2026"
+    },
+    "title": {
+      "es": "Muro",
+      "en": "Muro"
+    },
+    "subtitle": {
+      "es": "Hackathon FLAT 2026 · Asymmetric Devs",
+      "en": "FLAT 2026 Hackathon · Asymmetric Devs"
+    },
+    "role": {
+      "es": "Desarrollador",
+      "en": "Developer"
+    },
+    "summary": {
+      "es": "Artistas visuales alquilan su obra por día a bares y cafés, y cada día cuenta como una cuota del precio. Mención de honor en la Hackathon FLAT 2026.",
+      "en": "Visual artists rent their work by the day to bars and cafés, and each day counts as an installment of its price. Honorable mention at the FLAT 2026 Hackathon."
+    },
+    "description": {
+      "es": "Muro conecta a artistas de Mendoza y el NEA con bares, bodegas, cafés y hoteles. El espacio deja un depósito en garantía y paga los días que la obra está colgada; lo cobrado se descuenta del precio de venta y, si llega al total, la obra pasa a ser suya. Todo lo maneja un contrato en Stellar Soroban, y cada exposición queda en un currículum público de la obra. El jurado lo destacó como la propuesta más original de la hackathon.",
+      "en": "Muro connects artists from Mendoza and northeastern Argentina with bars, wineries, cafés and hotels. The venue leaves a deposit and pays for the days the work hangs; what is paid comes off the sale price and, when it reaches the total, the work is theirs. A Stellar Soroban contract handles everything, and each exhibition is added to the work's public record. The jury singled it out as the most original proposal of the hackathon."
+    },
+    "bullets": {
+      "es": [
+        "Contrato en Rust sobre Stellar Soroban con 41 tests: publicar, colgar, cobrar por día, comprar, devolver y ejecutar la garantía.",
+        "Cartela con QR junto al cuadro: cualquiera ve lo cobrado en vivo y deja una propina directa al artista.",
+        "Web con React, Vite y GSAP conectada a la billetera Freighter, desplegada en vivo sobre la testnet de Stellar."
+      ],
+      "en": [
+        "A Rust contract on Stellar Soroban with 41 tests: publish, hang, accrue daily rent, buy, return and seize the deposit.",
+        "A QR label next to the painting: anyone sees the amount paid live and tips the artist directly.",
+        "A React, Vite and GSAP website connected to the Freighter wallet, live on the Stellar testnet."
+      ]
+    },
+    "stack": [
+      "Rust",
+      "Soroban",
+      "Stellar",
+      "React",
+      "TypeScript",
+      "Vite",
+      "GSAP"
+    ],
+    "github": "https://github.com/Asymmetric-Devs/hackathon-flat-26",
+    "images": [
+      "/proyectos/muro/muro-1.webp",
+      "/proyectos/muro/muro-2.webp",
+      "/proyectos/muro/muro-3.webp",
+      "/proyectos/muro/muro-4.webp"
+    ]
+  },
+  {
+    "id": "sunline",
+    "period": {
+      "es": "Noviembre 2026",
+      "en": "November 2026"
+    },
+    "title": {
+      "es": "Sunline",
+      "en": "Sunline"
+    },
+    "subtitle": {
+      "es": "NASA Space Apps Challenge 2026 · Asymmetric Devs",
+      "en": "NASA Space Apps Challenge 2026 · Asymmetric Devs"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "Herramienta web para comparar sitios y fechas de alunizaje en el polo sur de la Luna, con el relieve real. Nominada a nivel global en la NASA Space Apps Challenge.",
+      "en": "A web tool to compare lunar landing sites and dates at the Moon's south pole over real terrain. Global nominee at the NASA Space Apps Challenge."
+    },
+    "description": {
+      "es": "Hecha en 48 horas para el desafío Lunar Landing Site Navigator. Sunline muestra el Sol y la Tierra sobre el horizonte real del terreno lunar (datos LOLA de la NASA) para estimar cuánta energía solar hay y cuándo se puede hablar directo con la Tierra. Permite comparar hasta cuatro escenarios lado a lado y planificar qué fechas de lanzamiento siguen sirviendo si el calendario se corre.",
+      "en": "Built in 48 hours for the Lunar Landing Site Navigator challenge. Sunline shows the Sun and Earth over the Moon's real terrain horizon (NASA LOLA data) to estimate available solar power and direct-to-Earth windows. It compares up to four scenarios side by side and plans which launch dates still work when the schedule slips."
+    },
+    "bullets": {
+      "es": [
+        "Calculé el horizonte en 360° sobre los mapas de relieve LOLA, con el Sol y la Tierra como discos que el terreno puede tapar en parte.",
+        "Validé las efemérides contra JPL Horizons, con un error máximo menor a 0,005°, y la visibilidad contra los mapas de la NASA (r = 0,98).",
+        "Armé una vista 3D de la superficie con Three.js, un mapa polar con sombras y una línea de tiempo de 3 días a 1 año.",
+        "Sumé la comparación de escenarios, un planificador de fechas en forma de mapa de calor y links para compartir cada análisis.",
+        "Comprimí el terreno a 11,6 MB para que todo funcione como sitio estático."
+      ],
+      "en": [
+        "Computed the 360° horizon over LOLA terrain maps, with the Sun and Earth as discs the terrain can partly hide.",
+        "Validated the ephemeris against JPL Horizons, with a maximum error under 0.005°, and visibility against NASA's maps (r = 0.98).",
+        "Built a 3D surface view with Three.js, a polar map with shadows and a timeline from 3 days to 1 year.",
+        "Added scenario comparison, a heat-map launch date planner and shareable links for every analysis.",
+        "Compressed the terrain to 11.6 MB so everything runs as a static site."
+      ]
+    },
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "Vite",
+      "Zustand",
+      "Vitest",
+      "Python"
+    ],
+    "github": "https://github.com/Asymmetric-Devs/nasa-lunarlanding",
+    "images": [
+      "/proyectos/sunline/sunline-1.webp",
+      "/proyectos/sunline/sunline-2.webp",
+      "/proyectos/sunline/sunline-3.webp",
+      "/proyectos/sunline/sunline-4.webp",
+      "/proyectos/sunline/sunline-5.webp"
+    ]
+  },
+  {
     "id": "checkpnt",
     "period": {
       "es": "Desde octubre 2026",
@@ -71,118 +186,67 @@
     ]
   },
   {
-    "id": "sunline",
+    "id": "dosel",
     "period": {
-      "es": "Noviembre 2026",
-      "en": "November 2026"
+      "es": "Octubre 2026",
+      "en": "October 2026"
     },
     "title": {
-      "es": "Sunline",
-      "en": "Sunline"
+      "es": "Dosel",
+      "en": "Dosel"
     },
     "subtitle": {
-      "es": "NASA Space Apps Challenge 2026 · Asymmetric Devs",
-      "en": "NASA Space Apps Challenge 2026 · Asymmetric Devs"
+      "es": "Ideathon NeaTech 2026, 1.er premio Stellar",
+      "en": "NeaTech 2026 Ideathon, 1st Stellar Prize"
     },
     "role": {
       "es": "Desarrollador Full Stack",
       "en": "Full Stack Developer"
     },
     "summary": {
-      "es": "Herramienta web para comparar sitios y fechas de alunizaje en el polo sur de la Luna, con el relieve real. Nominada a nivel global en la NASA Space Apps Challenge.",
-      "en": "A web tool to compare lunar landing sites and dates at the Moon's south pole over real terrain. Global nominee at the NASA Space Apps Challenge."
+      "es": "Créditos de carbono de bosque nativo del Gran Chaco, verificados con imágenes satelitales y emitidos en la blockchain de Stellar. Ganó el primer premio Stellar en la Ideathon NeaTech 2026.",
+      "en": "Carbon credits from native forest in the Gran Chaco, verified with satellite imagery and issued on the Stellar blockchain. Won the first Stellar Prize at the NeaTech 2026 Ideathon."
     },
     "description": {
-      "es": "Hecha en 48 horas para el desafío Lunar Landing Site Navigator. Sunline muestra el Sol y la Tierra sobre el horizonte real del terreno lunar (datos LOLA de la NASA) para estimar cuánta energía solar hay y cuándo se puede hablar directo con la Tierra. Permite comparar hasta cuatro escenarios lado a lado y planificar qué fechas de lanzamiento siguen sirviendo si el calendario se corre.",
-      "en": "Built in 48 hours for the Lunar Landing Site Navigator challenge. Sunline shows the Sun and Earth over the Moon's real terrain horizon (NASA LOLA data) to estimate available solar power and direct-to-Earth windows. It compares up to four scenarios side by side and plans which launch dates still work when the schedule slips."
+      "es": "Dosel resuelve un problema de confianza: en lugar de creerle al dueño del campo, mide el bosque desde el satélite. Un oráculo calcula el NDVI (índice que mide qué tan sana está la vegetación) de Sentinel-2 sobre cada predio y solo con ese dato un contrato en Stellar emite los créditos. Si el bosque cae, el predio se congela y deja de emitir. Quien compensa su huella compra y quema los créditos en una sola transacción, y cada tonelada se puede rastrear hasta la imagen que la originó. Lo construimos en equipo durante la hackathon, desde cero.",
+      "en": "Dosel solves a trust problem: instead of taking the landowner's word, it measures the forest from space. An oracle computes Sentinel-2 NDVI (an index of how healthy the vegetation is) over each parcel and only with that data a Stellar contract issues the credits. If the forest drops, the parcel is frozen and stops issuing. Whoever offsets their footprint buys and burns the credits in a single transaction, and every ton can be traced back to the image that produced it. We built it from scratch as a team during the hackathon."
     },
     "bullets": {
       "es": [
-        "Calculé el horizonte en 360° sobre los mapas de relieve LOLA, con el Sol y la Tierra como discos que el terreno puede tapar en parte.",
-        "Validé las efemérides contra JPL Horizons, con un error máximo menor a 0,005°, y la visibilidad contra los mapas de la NASA (r = 0,98).",
-        "Armé una vista 3D de la superficie con Three.js, un mapa polar con sombras y una línea de tiempo de 3 días a 1 año.",
-        "Sumé la comparación de escenarios, un planificador de fechas en forma de mapa de calor y links para compartir cada análisis.",
-        "Comprimí el terreno a 11,6 MB para que todo funcione como sitio estático."
+        "Desarrollamos dos contratos inteligentes en Rust sobre Soroban: el token GreenTon, que emite créditos por lote, y un mercado que cobra, le paga al dueño y quema las toneladas en la misma transacción.",
+        "Armamos un oráculo en Python que calcula el NDVI (índice de vegetación) de Sentinel-2 con Planetary Computer y congela el predio si la vegetación cae por debajo del umbral.",
+        "Construimos la web con React, Vite y el SDK de Stellar: mapa de predios con Leaflet, mercado, compras firmadas con la billetera Freighter y certificados de compensación.",
+        "Sumamos una segunda señal de cobertura del suelo para detectar falsos positivos del NDVI, y un radar de noticias sobre desmonte en el Chaco.",
+        "Desplegamos los contratos en Stellar Testnet, con todas las transacciones públicas y verificables en Stellar Expert."
       ],
       "en": [
-        "Computed the 360° horizon over LOLA terrain maps, with the Sun and Earth as discs the terrain can partly hide.",
-        "Validated the ephemeris against JPL Horizons, with a maximum error under 0.005°, and visibility against NASA's maps (r = 0.98).",
-        "Built a 3D surface view with Three.js, a polar map with shadows and a timeline from 3 days to 1 year.",
-        "Added scenario comparison, a heat-map launch date planner and shareable links for every analysis.",
-        "Compressed the terrain to 11.6 MB so everything runs as a static site."
+        "Built two smart contracts in Rust on Soroban: the GreenTon token, which issues credits per batch, and a marketplace that charges, pays the owner and burns the tons in the same transaction.",
+        "Built a Python oracle that computes Sentinel-2 NDVI (vegetation index) with Planetary Computer and freezes the parcel if vegetation drops below the threshold.",
+        "Built the web app with React, Vite and the Stellar SDK: a parcel map with Leaflet, a marketplace, purchases signed with the Freighter wallet and offset certificates.",
+        "Added a second land cover signal to catch NDVI false positives, plus a news radar on deforestation in the Chaco.",
+        "Deployed the contracts on Stellar Testnet, with every transaction public and verifiable on Stellar Expert."
       ]
     },
     "stack": [
-      "TypeScript",
-      "React",
-      "Three.js",
-      "Vite",
-      "Zustand",
-      "Vitest",
-      "Python"
-    ],
-    "github": "https://github.com/Asymmetric-Devs/nasa-lunarlanding",
-    "images": [
-      "/proyectos/sunline/sunline-1.webp",
-      "/proyectos/sunline/sunline-2.webp",
-      "/proyectos/sunline/sunline-3.webp",
-      "/proyectos/sunline/sunline-4.webp",
-      "/proyectos/sunline/sunline-5.webp"
-    ]
-  },
-  {
-    "id": "muro",
-    "period": {
-      "es": "Noviembre 2026",
-      "en": "November 2026"
-    },
-    "title": {
-      "es": "Muro",
-      "en": "Muro"
-    },
-    "subtitle": {
-      "es": "Hackathon FLAT 2026 · Asymmetric Devs",
-      "en": "FLAT 2026 Hackathon · Asymmetric Devs"
-    },
-    "role": {
-      "es": "Desarrollador",
-      "en": "Developer"
-    },
-    "summary": {
-      "es": "Artistas visuales alquilan su obra por día a bares y cafés, y cada día cuenta como una cuota del precio. Mención de honor en la Hackathon FLAT 2026.",
-      "en": "Visual artists rent their work by the day to bars and cafés, and each day counts as an installment of its price. Honorable mention at the FLAT 2026 Hackathon."
-    },
-    "description": {
-      "es": "Muro conecta a artistas de Mendoza y el NEA con bares, bodegas, cafés y hoteles. El espacio deja un depósito en garantía y paga los días que la obra está colgada; lo cobrado se descuenta del precio de venta y, si llega al total, la obra pasa a ser suya. Todo lo maneja un contrato en Stellar Soroban, y cada exposición queda en un currículum público de la obra. El jurado lo destacó como la propuesta más original de la hackathon.",
-      "en": "Muro connects artists from Mendoza and northeastern Argentina with bars, wineries, cafés and hotels. The venue leaves a deposit and pays for the days the work hangs; what is paid comes off the sale price and, when it reaches the total, the work is theirs. A Stellar Soroban contract handles everything, and each exhibition is added to the work's public record. The jury singled it out as the most original proposal of the hackathon."
-    },
-    "bullets": {
-      "es": [
-        "Contrato en Rust sobre Stellar Soroban con 41 tests: publicar, colgar, cobrar por día, comprar, devolver y ejecutar la garantía.",
-        "Cartela con QR junto al cuadro: cualquiera ve lo cobrado en vivo y deja una propina directa al artista.",
-        "Web con React, Vite y GSAP conectada a la billetera Freighter, desplegada en vivo sobre la testnet de Stellar."
-      ],
-      "en": [
-        "A Rust contract on Stellar Soroban with 41 tests: publish, hang, accrue daily rent, buy, return and seize the deposit.",
-        "A QR label next to the painting: anyone sees the amount paid live and tips the artist directly.",
-        "A React, Vite and GSAP website connected to the Freighter wallet, live on the Stellar testnet."
-      ]
-    },
-    "stack": [
-      "Rust",
-      "Soroban",
       "Stellar",
-      "React",
+      "Soroban",
+      "Rust",
       "TypeScript",
+      "React",
       "Vite",
-      "GSAP"
+      "Leaflet",
+      "Python",
+      "Sentinel-2",
+      "GitHub Actions",
+      "Vercel"
     ],
-    "github": "https://github.com/Asymmetric-Devs/hackathon-flat-26",
+    "github": "https://github.com/SixtoArrejin/ideathon",
     "images": [
-      "/proyectos/muro/muro-1.webp",
-      "/proyectos/muro/muro-2.webp",
-      "/proyectos/muro/muro-3.webp",
-      "/proyectos/muro/muro-4.webp"
+      "/proyectos/dosel/dosel-banner.webp",
+      "/proyectos/dosel/dosel-1.webp",
+      "/proyectos/dosel/dosel-2.webp",
+      "/proyectos/dosel/dosel-3.webp",
+      "/proyectos/dosel/dosel-4.webp"
     ]
   },
   {
@@ -263,70 +327,6 @@
     "googleplay": "https://play.google.com/store/apps/details?id=datebox.com.ar"
   },
   {
-    "id": "dosel",
-    "period": {
-      "es": "Octubre 2026",
-      "en": "October 2026"
-    },
-    "title": {
-      "es": "Dosel",
-      "en": "Dosel"
-    },
-    "subtitle": {
-      "es": "Ideathon NeaTech 2026, 1.er premio Stellar",
-      "en": "NeaTech 2026 Ideathon, 1st Stellar Prize"
-    },
-    "role": {
-      "es": "Desarrollador Full Stack",
-      "en": "Full Stack Developer"
-    },
-    "summary": {
-      "es": "Créditos de carbono de bosque nativo del Gran Chaco, verificados con imágenes satelitales y emitidos en la blockchain de Stellar. Ganó el primer premio Stellar en la Ideathon NeaTech 2026.",
-      "en": "Carbon credits from native forest in the Gran Chaco, verified with satellite imagery and issued on the Stellar blockchain. Won the first Stellar Prize at the NeaTech 2026 Ideathon."
-    },
-    "description": {
-      "es": "Dosel resuelve un problema de confianza: en lugar de creerle al dueño del campo, mide el bosque desde el satélite. Un oráculo calcula el NDVI (índice que mide qué tan sana está la vegetación) de Sentinel-2 sobre cada predio y solo con ese dato un contrato en Stellar emite los créditos. Si el bosque cae, el predio se congela y deja de emitir. Quien compensa su huella compra y quema los créditos en una sola transacción, y cada tonelada se puede rastrear hasta la imagen que la originó. Lo construimos en equipo durante la hackathon, desde cero.",
-      "en": "Dosel solves a trust problem: instead of taking the landowner's word, it measures the forest from space. An oracle computes Sentinel-2 NDVI (an index of how healthy the vegetation is) over each parcel and only with that data a Stellar contract issues the credits. If the forest drops, the parcel is frozen and stops issuing. Whoever offsets their footprint buys and burns the credits in a single transaction, and every ton can be traced back to the image that produced it. We built it from scratch as a team during the hackathon."
-    },
-    "bullets": {
-      "es": [
-        "Desarrollamos dos contratos inteligentes en Rust sobre Soroban: el token GreenTon, que emite créditos por lote, y un mercado que cobra, le paga al dueño y quema las toneladas en la misma transacción.",
-        "Armamos un oráculo en Python que calcula el NDVI (índice de vegetación) de Sentinel-2 con Planetary Computer y congela el predio si la vegetación cae por debajo del umbral.",
-        "Construimos la web con React, Vite y el SDK de Stellar: mapa de predios con Leaflet, mercado, compras firmadas con la billetera Freighter y certificados de compensación.",
-        "Sumamos una segunda señal de cobertura del suelo para detectar falsos positivos del NDVI, y un radar de noticias sobre desmonte en el Chaco.",
-        "Desplegamos los contratos en Stellar Testnet, con todas las transacciones públicas y verificables en Stellar Expert."
-      ],
-      "en": [
-        "Built two smart contracts in Rust on Soroban: the GreenTon token, which issues credits per batch, and a marketplace that charges, pays the owner and burns the tons in the same transaction.",
-        "Built a Python oracle that computes Sentinel-2 NDVI (vegetation index) with Planetary Computer and freezes the parcel if vegetation drops below the threshold.",
-        "Built the web app with React, Vite and the Stellar SDK: a parcel map with Leaflet, a marketplace, purchases signed with the Freighter wallet and offset certificates.",
-        "Added a second land cover signal to catch NDVI false positives, plus a news radar on deforestation in the Chaco.",
-        "Deployed the contracts on Stellar Testnet, with every transaction public and verifiable on Stellar Expert."
-      ]
-    },
-    "stack": [
-      "Stellar",
-      "Soroban",
-      "Rust",
-      "TypeScript",
-      "React",
-      "Vite",
-      "Leaflet",
-      "Python",
-      "Sentinel-2",
-      "GitHub Actions",
-      "Vercel"
-    ],
-    "github": "https://github.com/SixtoArrejin/ideathon",
-    "images": [
-      "/proyectos/dosel/dosel-banner.webp",
-      "/proyectos/dosel/dosel-1.webp",
-      "/proyectos/dosel/dosel-2.webp",
-      "/proyectos/dosel/dosel-3.webp",
-      "/proyectos/dosel/dosel-4.webp"
-    ]
-  },
-  {
     "id": "elepad",
     "period": {
       "es": "Marzo 2025 a marzo 2026",
@@ -396,64 +396,56 @@
     "googleplay": "https://play.google.com/store/apps/details?id=com.proyectoelepad.elepad"
   },
   {
-    "id": "ai-sales-agent",
+    "id": "cubesat",
     "period": {
-      "es": "Enero 2026 a febrero 2026",
-      "en": "January 2026 to February 2026"
+      "es": "Desde marzo 2025",
+      "en": "Since March 2025"
     },
     "title": {
-      "es": "Agente de ventas con IA",
-      "en": "AI sales agent"
+      "es": "CubeSat UTN",
+      "en": "CubeSat UTN"
     },
     "subtitle": {
-      "es": "Agentes de IA y MCP",
-      "en": "AI agents and MCP"
+      "es": "UTN FRRe y Laboratorio de Propulsión de UTN Haedo",
+      "en": "UTN FRRe and UTN Haedo Propulsion Laboratory"
     },
     "role": {
-      "es": "Desarrollador de IA",
-      "en": "AI Developer"
+      "es": "Software, telemetría y datos",
+      "en": "Software, telemetry and data"
     },
     "summary": {
-      "es": "Agente que vende por WhatsApp: busca productos, arma el carrito y cierra pedidos, conectado al CRM Chatwoot mediante MCP.",
-      "en": "An agent that sells over WhatsApp: it finds products, fills the cart and closes orders, connected to the Chatwoot CRM through MCP."
+      "es": "Satélite a escala desarrollado en equipo para medir y transmitir datos en tiempo real. Finalistas del certamen nacional.",
+      "en": "Scale satellite built as a team to measure and transmit data in real time. National contest finalists."
     },
     "description": {
-      "es": "Un agente conversacional que atiende clientes por WhatsApp y concreta ventas de punta a punta. El modelo de lenguaje no inventa datos: consulta el inventario y opera el carrito a través de herramientas expuestas con Model Context Protocol (MCP), desplegadas en Cloudflare Workers con base de datos D1. Las conversaciones quedan en Chatwoot para que un vendedor pueda intervenir cuando haga falta.",
-      "en": "A conversational agent that serves customers on WhatsApp and closes sales end to end. The language model doesn't make up data: it checks inventory and operates the cart through tools exposed with the Model Context Protocol (MCP), deployed on Cloudflare Workers with a D1 database. Conversations land in Chatwoot so a salesperson can step in when needed."
+      "es": "Proyecto interdisciplinario coordinado por la Secretaría de Extensión Universitaria y el Laboratorio de Propulsión de la UTN Haedo. El satélite toma y analiza datos durante el vuelo y debe cumplir los estándares del Grupo de Lanzadores Tecnológicos para viajar en sus cohetes. Dentro del equipo me encargué del software y la telemetría.",
+      "en": "Interdisciplinary project coordinated by the University Extension Secretariat and the UTN Haedo Propulsion Laboratory. The satellite collects and analyzes data during flight and must meet the Technological Launchers Group standards to fly on their rockets. Within the team I handled software and telemetry."
     },
     "bullets": {
       "es": [
-        "Conecté un modelo de OpenAI con WhatsApp y Chatwoot para atender ventas en tiempo real.",
-        "Desarrollé un servidor MCP en Cloudflare Workers que maneja el inventario y los carritos sobre D1.",
-        "Creé herramientas para buscar productos, consultar stock y cerrar pedidos.",
-        "Ajusté los prompts y el contexto para reducir alucinaciones y consumo de tokens.",
-        "Validé los flujos de compra con tipos estrictos de TypeScript y casos de prueba reales."
+        "Programé la placa NodeMCU UNO para leer sensores y registrar datos.",
+        "Implementé la comunicación USB y serie para adquirir y monitorear datos en vivo.",
+        "Escribí pruebas en C++ que simulan la lectura de los sensores críticos.",
+        "Verifiqué el almacenamiento de datos con Arduino IDE.",
+        "Ajustamos el diseño a los estándares del Grupo de Lanzadores Tecnológicos."
       ],
       "en": [
-        "Connected an OpenAI model to WhatsApp and Chatwoot to handle sales in real time.",
-        "Built an MCP server on Cloudflare Workers that manages inventory and carts on D1.",
-        "Created tools to search products, check stock and close orders.",
-        "Tuned prompts and context to reduce hallucinations and token usage.",
-        "Validated purchase flows with strict TypeScript types and real test cases."
+        "Programmed the NodeMCU UNO board to read sensors and log data.",
+        "Implemented USB and serial communication to acquire and monitor live data.",
+        "Wrote C++ tests that simulate reading the critical sensors.",
+        "Verified data storage with Arduino IDE.",
+        "We matched the design to the Technological Launchers Group standards."
       ]
     },
     "stack": [
-      "OpenAI API",
-      "MCP",
-      "Cloudflare Workers",
-      "Cloudflare D1",
-      "Hono",
-      "TypeScript",
-      "Chatwoot",
-      "WhatsApp",
-      "GitHub Actions"
+      "C++",
+      "Arduino IDE",
+      "NodeMCU UNO"
     ],
     "images": [
-      "/proyectos/agenteVentas/1.jpeg",
-      "/proyectos/agenteVentas/2.jpeg",
-      "/proyectos/agenteVentas/3.jpeg",
-      "/proyectos/agenteVentas/4.jpeg",
-      "/proyectos/agenteVentas/5.jpeg"
+      "/proyectos/cubesat/Cubesat1UDelCDR (5).png",
+      "/proyectos/cubesat/Cubesat1UDelCDR (8).png",
+      "/proyectos/cubesat/ActoFinal1.png"
     ]
   },
   {
@@ -523,6 +515,67 @@
     "github": "https://github.com/SixtoArrejin/frre-scyt-research-manager"
   },
   {
+    "id": "ai-sales-agent",
+    "period": {
+      "es": "Enero 2026 a febrero 2026",
+      "en": "January 2026 to February 2026"
+    },
+    "title": {
+      "es": "Agente de ventas con IA",
+      "en": "AI sales agent"
+    },
+    "subtitle": {
+      "es": "Agentes de IA y MCP",
+      "en": "AI agents and MCP"
+    },
+    "role": {
+      "es": "Desarrollador de IA",
+      "en": "AI Developer"
+    },
+    "summary": {
+      "es": "Agente que vende por WhatsApp: busca productos, arma el carrito y cierra pedidos, conectado al CRM Chatwoot mediante MCP.",
+      "en": "An agent that sells over WhatsApp: it finds products, fills the cart and closes orders, connected to the Chatwoot CRM through MCP."
+    },
+    "description": {
+      "es": "Un agente conversacional que atiende clientes por WhatsApp y concreta ventas de punta a punta. El modelo de lenguaje no inventa datos: consulta el inventario y opera el carrito a través de herramientas expuestas con Model Context Protocol (MCP), desplegadas en Cloudflare Workers con base de datos D1. Las conversaciones quedan en Chatwoot para que un vendedor pueda intervenir cuando haga falta.",
+      "en": "A conversational agent that serves customers on WhatsApp and closes sales end to end. The language model doesn't make up data: it checks inventory and operates the cart through tools exposed with the Model Context Protocol (MCP), deployed on Cloudflare Workers with a D1 database. Conversations land in Chatwoot so a salesperson can step in when needed."
+    },
+    "bullets": {
+      "es": [
+        "Conecté un modelo de OpenAI con WhatsApp y Chatwoot para atender ventas en tiempo real.",
+        "Desarrollé un servidor MCP en Cloudflare Workers que maneja el inventario y los carritos sobre D1.",
+        "Creé herramientas para buscar productos, consultar stock y cerrar pedidos.",
+        "Ajusté los prompts y el contexto para reducir alucinaciones y consumo de tokens.",
+        "Validé los flujos de compra con tipos estrictos de TypeScript y casos de prueba reales."
+      ],
+      "en": [
+        "Connected an OpenAI model to WhatsApp and Chatwoot to handle sales in real time.",
+        "Built an MCP server on Cloudflare Workers that manages inventory and carts on D1.",
+        "Created tools to search products, check stock and close orders.",
+        "Tuned prompts and context to reduce hallucinations and token usage.",
+        "Validated purchase flows with strict TypeScript types and real test cases."
+      ]
+    },
+    "stack": [
+      "OpenAI API",
+      "MCP",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Hono",
+      "TypeScript",
+      "Chatwoot",
+      "WhatsApp",
+      "GitHub Actions"
+    ],
+    "images": [
+      "/proyectos/agenteVentas/1.jpeg",
+      "/proyectos/agenteVentas/2.jpeg",
+      "/proyectos/agenteVentas/3.jpeg",
+      "/proyectos/agenteVentas/4.jpeg",
+      "/proyectos/agenteVentas/5.jpeg"
+    ]
+  },
+  {
     "id": "tup",
     "period": {
       "es": "Marzo 2024 a diciembre 2024",
@@ -588,59 +641,6 @@
       "/proyectos/tup/tup-preview-6.png"
     ],
     "github": "https://github.com/Seminario-Integrador-2024/GestionTUP"
-  },
-  {
-    "id": "cubesat",
-    "period": {
-      "es": "Desde marzo 2025",
-      "en": "Since March 2025"
-    },
-    "title": {
-      "es": "CubeSat UTN",
-      "en": "CubeSat UTN"
-    },
-    "subtitle": {
-      "es": "UTN FRRe y Laboratorio de Propulsión de UTN Haedo",
-      "en": "UTN FRRe and UTN Haedo Propulsion Laboratory"
-    },
-    "role": {
-      "es": "Software, telemetría y datos",
-      "en": "Software, telemetry and data"
-    },
-    "summary": {
-      "es": "Satélite a escala desarrollado en equipo para medir y transmitir datos en tiempo real. Finalistas del certamen nacional.",
-      "en": "Scale satellite built as a team to measure and transmit data in real time. National contest finalists."
-    },
-    "description": {
-      "es": "Proyecto interdisciplinario coordinado por la Secretaría de Extensión Universitaria y el Laboratorio de Propulsión de la UTN Haedo. El satélite toma y analiza datos durante el vuelo y debe cumplir los estándares del Grupo de Lanzadores Tecnológicos para viajar en sus cohetes. Dentro del equipo me encargué del software y la telemetría.",
-      "en": "Interdisciplinary project coordinated by the University Extension Secretariat and the UTN Haedo Propulsion Laboratory. The satellite collects and analyzes data during flight and must meet the Technological Launchers Group standards to fly on their rockets. Within the team I handled software and telemetry."
-    },
-    "bullets": {
-      "es": [
-        "Programé la placa NodeMCU UNO para leer sensores y registrar datos.",
-        "Implementé la comunicación USB y serie para adquirir y monitorear datos en vivo.",
-        "Escribí pruebas en C++ que simulan la lectura de los sensores críticos.",
-        "Verifiqué el almacenamiento de datos con Arduino IDE.",
-        "Ajustamos el diseño a los estándares del Grupo de Lanzadores Tecnológicos."
-      ],
-      "en": [
-        "Programmed the NodeMCU UNO board to read sensors and log data.",
-        "Implemented USB and serial communication to acquire and monitor live data.",
-        "Wrote C++ tests that simulate reading the critical sensors.",
-        "Verified data storage with Arduino IDE.",
-        "We matched the design to the Technological Launchers Group standards."
-      ]
-    },
-    "stack": [
-      "C++",
-      "Arduino IDE",
-      "NodeMCU UNO"
-    ],
-    "images": [
-      "/proyectos/cubesat/Cubesat1UDelCDR (5).png",
-      "/proyectos/cubesat/Cubesat1UDelCDR (8).png",
-      "/proyectos/cubesat/ActoFinal1.png"
-    ]
   },
   {
     "id": "sobra",
