@@ -10,7 +10,6 @@ import { GitHubIcon } from "@/components/ui/icons";
 import { button } from "@/components/ui/styles";
 import { isPdf, useSwipe } from "@/components/ui/useSwipe";
 import Section, { ArrowIcon } from "@/components/ui/Section";
-import ProjectShowcase from "./ProjectShowcase";
 
 /** Cartridges that fit on the shelf at once; with more, it becomes a ring. */
 const SHELF = 9;
@@ -169,7 +168,6 @@ export default function ProjectsSection({
           />
         ))}
       </ul>
-      <ProjectShowcase projects={featured} isEs={isEs} onOpenProject={onOpenProject} />
     </Section>
   );
 }
