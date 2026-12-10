@@ -1,5 +1,191 @@
 [
   {
+    "id": "checkpnt",
+    "period": {
+      "es": "Desde octubre 2026",
+      "en": "Since October 2026"
+    },
+    "title": {
+      "es": "checkpnt",
+      "en": "checkpnt"
+    },
+    "subtitle": {
+      "es": "Proyecto personal",
+      "en": "Personal project"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack y Mobile",
+      "en": "Full Stack and Mobile Developer"
+    },
+    "summary": {
+      "es": "Una red social para videojuegos: registrás lo que jugás, puntuás, escribís reseñas y seguís a tus amigos. App móvil con su propia API.",
+      "en": "A social network for video games: log what you play, rate it, write reviews and follow your friends. A mobile app with its own API."
+    },
+    "description": {
+      "es": "checkpnt es una red social para jugadores: cada juego es un checkpoint en tu historia. Registrás lo que jugás con estados pensados para gamers (en pausa, multijugador sin fin, completado al 100 %), armás tu biblioteca, descubrís juegos deslizando tarjetas y ves tu resumen del año. Lo diseñé y desarrollé de punta a punta: la marca, la app móvil, la API, el catálogo de juegos y la arquitectura en capas que valida el CI.",
+      "en": "checkpnt is a social network for players: every game is a checkpoint in your story. You log what you play with gamer-minded states (on hold, endless multiplayer, 100% completed), build your library, discover games by swiping cards and get your yearly recap. I designed and built it end to end: the brand, the mobile app, the API, the game catalog and the layered architecture enforced in CI."
+    },
+    "bullets": {
+      "es": [
+        "Desarrollé la app móvil con React Native, Expo Router y NativeWind: biblioteca, descubrir con tarjetas deslizables, perfil con top 4, progreso por juego y resumen anual.",
+        "Construí la API con Hono, zod y OpenAPI, con un cliente tipado que comparten la app y la futura web.",
+        "Apliqué una arquitectura limpia en un monorepo con pnpm y Turborepo: dominio, casos de uso e infraestructura separados, con una regla de capas que rompe el CI si alguien la viola.",
+        "Armé el catálogo de juegos desde la API de Steam y Wikidata, espejado en PostgreSQL con Drizzle y búsqueda de texto completo.",
+        "Sumé login propio con Better Auth, Redis y BullMQ para caché y tareas, MinIO para archivos y tests de integración con Testcontainers.",
+        "Diseñé la identidad de la marca: logo, guía de estilo, patrón y piezas para tiendas y redes."
+      ],
+      "en": [
+        "Built the mobile app with React Native, Expo Router and NativeWind: library, swipe-card discovery, a profile with a top 4, per-game progress and a yearly recap.",
+        "Built the API with Hono, zod and OpenAPI, with a typed client shared by the app and the upcoming web.",
+        "Applied a clean architecture in a pnpm and Turborepo monorepo: domain, use cases and infrastructure kept apart, with a layering rule that fails CI when broken.",
+        "Built the game catalog from the Steam API and Wikidata, mirrored in PostgreSQL with Drizzle and full-text search.",
+        "Added in-house login with Better Auth, Redis and BullMQ for caching and jobs, MinIO for files and integration tests with Testcontainers.",
+        "Designed the brand identity: logo, style guide, pattern and assets for stores and social media."
+      ]
+    },
+    "stack": [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "NativeWind",
+      "Hono",
+      "Zod",
+      "PostgreSQL",
+      "Drizzle",
+      "Redis",
+      "BullMQ",
+      "Better Auth",
+      "Docker",
+      "Turborepo",
+      "pnpm",
+      "Vitest"
+    ],
+    "images": [
+      "/proyectos/checkpnt/checkpnt-banner.webp",
+      "/proyectos/checkpnt/checkpnt-1.webp",
+      "/proyectos/checkpnt/checkpnt-2.webp",
+      "/proyectos/checkpnt/checkpnt-3.webp",
+      "/proyectos/checkpnt/checkpnt-4.webp",
+      "/proyectos/checkpnt/checkpnt-5.webp",
+      "/proyectos/checkpnt/checkpnt-6.webp"
+    ]
+  },
+  {
+    "id": "sunline",
+    "period": {
+      "es": "Noviembre 2026",
+      "en": "November 2026"
+    },
+    "title": {
+      "es": "Sunline",
+      "en": "Sunline"
+    },
+    "subtitle": {
+      "es": "NASA Space Apps Challenge 2026 · Asymmetric Devs",
+      "en": "NASA Space Apps Challenge 2026 · Asymmetric Devs"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "Herramienta web para comparar sitios y fechas de alunizaje en el polo sur de la Luna, con el relieve real. Nominada a nivel global en la NASA Space Apps Challenge.",
+      "en": "A web tool to compare lunar landing sites and dates at the Moon's south pole over real terrain. Global nominee at the NASA Space Apps Challenge."
+    },
+    "description": {
+      "es": "Hecha en 48 horas para el desafío Lunar Landing Site Navigator. Sunline muestra el Sol y la Tierra sobre el horizonte real del terreno lunar (datos LOLA de la NASA) para estimar cuánta energía solar hay y cuándo se puede hablar directo con la Tierra. Permite comparar hasta cuatro escenarios lado a lado y planificar qué fechas de lanzamiento siguen sirviendo si el calendario se corre.",
+      "en": "Built in 48 hours for the Lunar Landing Site Navigator challenge. Sunline shows the Sun and Earth over the Moon's real terrain horizon (NASA LOLA data) to estimate available solar power and direct-to-Earth windows. It compares up to four scenarios side by side and plans which launch dates still work when the schedule slips."
+    },
+    "bullets": {
+      "es": [
+        "Calculé el horizonte en 360° sobre los mapas de relieve LOLA, con el Sol y la Tierra como discos que el terreno puede tapar en parte.",
+        "Validé las efemérides contra JPL Horizons, con un error máximo menor a 0,005°, y la visibilidad contra los mapas de la NASA (r = 0,98).",
+        "Armé una vista 3D de la superficie con Three.js, un mapa polar con sombras y una línea de tiempo de 3 días a 1 año.",
+        "Sumé la comparación de escenarios, un planificador de fechas en forma de mapa de calor y links para compartir cada análisis.",
+        "Comprimí el terreno a 11,6 MB para que todo funcione como sitio estático."
+      ],
+      "en": [
+        "Computed the 360° horizon over LOLA terrain maps, with the Sun and Earth as discs the terrain can partly hide.",
+        "Validated the ephemeris against JPL Horizons, with a maximum error under 0.005°, and visibility against NASA's maps (r = 0.98).",
+        "Built a 3D surface view with Three.js, a polar map with shadows and a timeline from 3 days to 1 year.",
+        "Added scenario comparison, a heat-map launch date planner and shareable links for every analysis.",
+        "Compressed the terrain to 11.6 MB so everything runs as a static site."
+      ]
+    },
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "Vite",
+      "Zustand",
+      "Vitest",
+      "Python"
+    ],
+    "github": "https://github.com/Asymmetric-Devs/nasa-lunarlanding",
+    "images": [
+      "/proyectos/sunline/sunline-1.webp",
+      "/proyectos/sunline/sunline-2.webp",
+      "/proyectos/sunline/sunline-3.webp",
+      "/proyectos/sunline/sunline-4.webp",
+      "/proyectos/sunline/sunline-5.webp"
+    ]
+  },
+  {
+    "id": "muro",
+    "period": {
+      "es": "Noviembre 2026",
+      "en": "November 2026"
+    },
+    "title": {
+      "es": "Muro",
+      "en": "Muro"
+    },
+    "subtitle": {
+      "es": "Hackathon FLAT 2026 · Asymmetric Devs",
+      "en": "FLAT 2026 Hackathon · Asymmetric Devs"
+    },
+    "role": {
+      "es": "Desarrollador",
+      "en": "Developer"
+    },
+    "summary": {
+      "es": "Artistas visuales alquilan su obra por día a bares y cafés, y cada día cuenta como una cuota del precio. Mención de honor en la Hackathon FLAT 2026.",
+      "en": "Visual artists rent their work by the day to bars and cafés, and each day counts as an installment of its price. Honorable mention at the FLAT 2026 Hackathon."
+    },
+    "description": {
+      "es": "Muro conecta a artistas de Mendoza y el NEA con bares, bodegas, cafés y hoteles. El espacio deja un depósito en garantía y paga los días que la obra está colgada; lo cobrado se descuenta del precio de venta y, si llega al total, la obra pasa a ser suya. Todo lo maneja un contrato en Stellar Soroban, y cada exposición queda en un currículum público de la obra. El jurado lo destacó como la propuesta más original de la hackathon.",
+      "en": "Muro connects artists from Mendoza and northeastern Argentina with bars, wineries, cafés and hotels. The venue leaves a deposit and pays for the days the work hangs; what is paid comes off the sale price and, when it reaches the total, the work is theirs. A Stellar Soroban contract handles everything, and each exhibition is added to the work's public record. The jury singled it out as the most original proposal of the hackathon."
+    },
+    "bullets": {
+      "es": [
+        "Contrato en Rust sobre Stellar Soroban con 41 tests: publicar, colgar, cobrar por día, comprar, devolver y ejecutar la garantía.",
+        "Cartela con QR junto al cuadro: cualquiera ve lo cobrado en vivo y deja una propina directa al artista.",
+        "Web con React, Vite y GSAP conectada a la billetera Freighter, desplegada en vivo sobre la testnet de Stellar."
+      ],
+      "en": [
+        "A Rust contract on Stellar Soroban with 41 tests: publish, hang, accrue daily rent, buy, return and seize the deposit.",
+        "A QR label next to the painting: anyone sees the amount paid live and tips the artist directly.",
+        "A React, Vite and GSAP website connected to the Freighter wallet, live on the Stellar testnet."
+      ]
+    },
+    "stack": [
+      "Rust",
+      "Soroban",
+      "Stellar",
+      "React",
+      "TypeScript",
+      "Vite",
+      "GSAP"
+    ],
+    "github": "https://github.com/Asymmetric-Devs/hackathon-flat-26",
+    "images": [
+      "/proyectos/muro/muro-1.webp",
+      "/proyectos/muro/muro-2.webp",
+      "/proyectos/muro/muro-3.webp",
+      "/proyectos/muro/muro-4.webp"
+    ]
+  },
+  {
     "id": "datebox",
     "period": {
       "es": "Desde abril 2026",
@@ -455,6 +641,113 @@
       "/proyectos/cubesat/Cubesat1UDelCDR (8).png",
       "/proyectos/cubesat/ActoFinal1.png"
     ]
+  },
+  {
+    "id": "sobra",
+    "period": {
+      "es": "Octubre 2026",
+      "en": "October 2026"
+    },
+    "title": {
+      "es": "Sobra",
+      "en": "Sobra"
+    },
+    "subtitle": {
+      "es": "Ideathon Agro · Solución no presentada",
+      "en": "Agro Ideathon · Solution not submitted"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "Un mapa de Corrientes donde quien genera residuos de madera o arroz y quien puede usarlos se encuentran, y cada match dice si vender cierra después del flete.",
+      "en": "A map of Corrientes where those who produce wood or rice waste meet those who can use it, and each match says whether selling pays off after freight."
+    },
+    "description": {
+      "es": "Solución para el desafío «Del subproducto al mercado» de la Ideathon Agro, que finalmente no presentamos. Conecta a quienes generan cascarilla de arroz o biomasa forestal con quienes pueden usarla como combustible, y calcula si la venta deja margen después del flete según el material vaya suelto, compactado o en pellet.",
+      "en": "A solution for the Agro Ideathon challenge \"From by-product to market\", which we ended up not submitting. It connects producers of rice husk or forest biomass with those who can burn it as fuel, and works out whether the sale leaves a margin after freight, whether the material goes loose, compacted or as pellets."
+    },
+    "bullets": {
+      "es": [
+        "Mapa con Leaflet que dibuja el radio en el que la venta sigue siendo rentable.",
+        "API con Hono sobre Cloudflare Workers y un paquete de dominio compartido con la web.",
+        "Base opcional en PostgreSQL con Drizzle y tests con Vitest y Playwright."
+      ],
+      "en": [
+        "A Leaflet map that draws the radius within which the sale stays profitable.",
+        "An API with Hono on Cloudflare Workers and a domain package shared with the web.",
+        "An optional PostgreSQL database with Drizzle and tests with Vitest and Playwright."
+      ]
+    },
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Leaflet",
+      "Hono",
+      "Cloudflare Workers",
+      "PostgreSQL",
+      "Drizzle",
+      "Vitest",
+      "Playwright"
+    ],
+    "github": "https://github.com/TobiasMaciel/ideathon-agro",
+    "images": [
+      "/proyectos/sobra/sobra-1.webp",
+      "/proyectos/sobra/sobra-2.webp"
+    ]
+  },
+  {
+    "id": "f1-strategist",
+    "period": {
+      "es": "Octubre 2026",
+      "en": "October 2026"
+    },
+    "title": {
+      "es": "F1 Race Strategist",
+      "en": "F1 Race Strategist"
+    },
+    "subtitle": {
+      "es": "Prueba técnica",
+      "en": "Technical assessment"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "App web para elegir una carrera de F1, armar una estrategia de neumáticos con un piloto y simular cuánto tarda en terminarla.",
+      "en": "A web app to pick an F1 race, build a tyre strategy with a driver and simulate how long it takes to finish."
+    },
+    "description": {
+      "es": "Prueba técnica resuelta de punta a punta. Elegís una carrera, dividís la carrera en stints con distintos neumáticos y la app la simula vuelta a vuelta teniendo en cuenta el piloto, el desgaste, el combustible y la lluvia. El resultado explica dónde se ganó o se perdió tiempo, con un gráfico de cada vuelta y la diferencia con la simulación anterior.",
+      "en": "A technical assessment solved end to end. You pick a race, split it into stints on different tyres and the app simulates it lap by lap, accounting for the driver, wear, fuel and rain. The result explains where time was gained or lost, with a per-lap chart and the difference from the previous run."
+    },
+    "bullets": {
+      "es": [
+        "Monorepo con una API en Express que junta los datos de la API de F1 y una web en React.",
+        "Las mismas reglas de validación con zod en la web y en la API.",
+        "Gráficos con Recharts y tests con Vitest, Testing Library y MSW."
+      ],
+      "en": [
+        "A monorepo with an Express API that gathers data from the F1 API and a React web app.",
+        "The same zod validation rules on the web and the API.",
+        "Charts with Recharts and tests with Vitest, Testing Library and MSW."
+      ]
+    },
+    "stack": [
+      "TypeScript",
+      "React",
+      "Express",
+      "Zod",
+      "TanStack Query",
+      "Recharts",
+      "Tailwind CSS",
+      "Vitest"
+    ],
+    "github": "https://github.com/TobiasMaciel/f1-tech-challenge",
+    "images": []
   },
   {
     "id": "mlp-ia",

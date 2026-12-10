@@ -12,7 +12,7 @@ import { isPdf, useSwipe } from "@/components/ui/useSwipe";
 import Section, { ArrowIcon } from "@/components/ui/Section";
 import ProjectShowcase from "./ProjectShowcase";
 
-const FEATURED_IDS = ["datebox", "dosel", "elepad", "ai-sales-agent", "sgi", "tup", "cubesat"];
+const FEATURED_IDS = ["checkpnt", "sunline", "muro", "datebox", "dosel", "elepad", "sgi", "cubesat"];
 
 /**
  * A shelf of game cartridges, one per project, standing side by side with the
