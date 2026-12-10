@@ -12,7 +12,7 @@ import { isPdf, useSwipe } from "@/components/ui/useSwipe";
 import Section, { ArrowIcon } from "@/components/ui/Section";
 import ProjectShowcase from "./ProjectShowcase";
 
-const FEATURED_IDS = ["checkpnt", "sunline", "muro", "datebox", "dosel", "elepad", "sgi", "cubesat"];
+const FEATURED_IDS = ["muro", "sunline", "checkpnt", "dosel", "datebox", "elepad", "cubesat", "sgi"];
 
 /**
  * A shelf of game cartridges, one per project, standing side by side with the
@@ -66,7 +66,11 @@ export default function ProjectsSection({
           ? "Productos en producción, investigación y trabajos de la facultad."
           : "Products in production, research and university work."
       }
-      note={isEs ? "Elegí un cartucho para abrirlo" : "Pick a cartridge to open it"}
+      note={
+        filter === "all"
+          ? isEs ? "Tocá un proyecto para verlo completo" : "Tap a project to see it in full"
+          : isEs ? "Elegí un cartucho para abrirlo" : "Pick a cartridge to open it"
+      }
       aside={
         <div
           role="group"
@@ -97,22 +101,92 @@ export default function ProjectsSection({
         </div>
       }
     >
-      <ul className="flex flex-col gap-2 lg:h-[min(78svh,640px)] lg:flex-row">
-        {visible.map((p, i) => (
-          <Cartridge
-            key={p.id}
-            project={p}
-            index={i}
-            total={visible.length}
-            isOpen={open === p.id}
-            onToggle={() => setOpenId(p.id)}
-            onOpen={() => onOpenProject(p)}
-            isEs={isEs}
-          />
-        ))}
-      </ul>
+      {filter === "all" ? (
+        <ProjectGrid projects={visible} isEs={isEs} onOpenProject={onOpenProject} />
+      ) : (
+        <ul className="flex flex-col gap-2 lg:h-[min(78svh,640px)] lg:flex-row">
+          {visible.map((p, i) => (
+            <Cartridge
+              key={p.id}
+              project={p}
+              index={i}
+              total={visible.length}
+              isOpen={open === p.id}
+              onToggle={() => setOpenId(p.id)}
+              onOpen={() => onOpenProject(p)}
+              isEs={isEs}
+            />
+          ))}
+        </ul>
+      )}
       <ProjectShowcase projects={featured} isEs={isEs} onOpenProject={onOpenProject} />
     </Section>
+  );
+}
+
+/**
+ * Every project at once: too many for the shelf, so they lie in a grid of
+ * cards with their cover, and each opens the full case study.
+ */
+function ProjectGrid({
+  projects,
+  isEs,
+  onOpenProject,
+}: {
+  projects: Project[];
+  isEs: boolean;
+  onOpenProject: (project: Project) => void;
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {projects.map((p, i) => {
+        const cover = p.images.find((img) => !isPdf(img));
+        return (
+          <li key={p.id}>
+            <button
+              type="button"
+              onClick={() => onOpenProject(p)}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] bg-surface text-left shadow-hair transition-all duration-700 ease-soft hover:-translate-y-1 hover:shadow-lift cursor-pointer"
+            >
+              <span className="relative block aspect-[16/10] overflow-hidden bg-paper">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 opacity-70 [background-image:radial-gradient(var(--rule)_1px,transparent_1px)] [background-size:18px_18px]"
+                />
+                {cover ? (
+                  <Image
+                    src={cover}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                    className="object-contain p-4 drop-shadow-[0_16px_28px_rgba(0,0,0,0.2)] transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.04]"
+                  />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center p-6 text-center">
+                    <span className="title-display text-[1.75rem] leading-[1.02] text-ink/80">{p.title}</span>
+                  </span>
+                )}
+                <span className="label-mono absolute left-3 top-3 rounded-full bg-surface px-2.5 py-1 text-[10px] text-ink shadow-hair">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </span>
+              <span className="flex flex-1 flex-col p-5">
+                <span className="label-mono">{p.period}</span>
+                <span className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-ink">
+                  {p.title}
+                </span>
+                <span className="mt-1 text-[13px] font-semibold text-accent">{p.role}</span>
+                <span className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">{p.summary}</span>
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-accent">
+                  {isEs ? "Ver proyecto" : "View project"}
+                  <ArrowIcon />
+                </span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
