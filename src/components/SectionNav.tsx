@@ -48,30 +48,34 @@ export default function SectionNav() {
     return () => io.disconnect();
   }, []);
 
-  // Active section: the last one whose top has passed 40% of the screen
+  // Active section: the last one whose top has passed 40% of the screen.
+  // An observer with a one-pixel band at that line reports crossings without
+  // measuring every section on every scroll frame (which forced a layout).
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.4;
+    const passed = new Set<string>();
+    const pick = () => {
       let current: string | null = null;
-      for (const s of SECTIONS) {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= line) current = s.id;
-      }
+      for (const s of SECTIONS) if (passed.has(s.id)) current = s.id;
       setActive(current);
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const id = e.target.id;
+          // Passed: reaching into the area above the line, or entirely above it.
+          const above = e.boundingClientRect.bottom <= (e.rootBounds?.top ?? 0);
+          if (e.isIntersecting || above) passed.add(id);
+          else passed.delete(id);
+        }
+        pick();
+      },
+      // The root is the top 40% of the viewport; a section counts as passed
+      // while any part of it, or anything above it, is inside that area.
+      { rootMargin: "0px 0px -60% 0px" },
+    );
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   // On phones the menu scrolls sideways: keep the active item in view
@@ -100,7 +104,7 @@ export default function SectionNav() {
           // edge up to the language/theme controls. Desktop: centred on top.
           className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex justify-center sm:inset-x-auto sm:bottom-auto sm:left-4 sm:right-[11rem] sm:top-8 sm:block lg:left-1/2 lg:right-auto lg:-translate-x-1/2"
         >
-          <div className="relative flex w-fit max-w-full items-center overflow-hidden rounded-full bg-surface/80 p-1 shadow-hair backdrop-blur-md">
+          <div className="relative flex w-fit max-w-full items-center overflow-hidden rounded-full bg-surface/95 p-1 shadow-hair lg:bg-surface/80 lg:backdrop-blur-md">
             <motion.span
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"

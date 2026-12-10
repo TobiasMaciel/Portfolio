@@ -154,8 +154,10 @@ export default function SkillsSection({
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-25 blur-3xl transition-colors duration-700"
-            style={{ background: tint }}
+            // A radial gradient instead of a blur filter: same soft glow, no
+            // re-blur every time the colour changes.
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30"
+            style={{ background: `radial-gradient(circle, ${tint} 0%, transparent 62%)` }}
           />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
