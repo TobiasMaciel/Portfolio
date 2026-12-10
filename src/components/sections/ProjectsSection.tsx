@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, FileText, Images, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, FileText, Images, Plus } from "lucide-react";
 import type { Project } from "@/types";
 import StackList from "@/components/ui/StackList";
 import { GitHubIcon } from "@/components/ui/icons";
@@ -12,7 +12,7 @@ import { isPdf, useSwipe } from "@/components/ui/useSwipe";
 import Section, { ArrowIcon } from "@/components/ui/Section";
 import ProjectShowcase from "./ProjectShowcase";
 
-/** Cartridges that fit on the shelf at once; with more, it shows a window. */
+/** Cartridges that fit on the shelf at once; with more, it becomes a ring. */
 const SHELF = 9;
 
 const FEATURED_IDS = ["muro", "sunline", "checkpnt", "dosel", "datebox", "elepad", "cubesat", "sgi"];
@@ -39,12 +39,18 @@ export default function ProjectsSection({
   const [openId, setOpenId] = useState<string | null>(visible[0]?.id ?? null);
   const open = visible.some((p) => p.id === openId) ? openId : (visible[0]?.id ?? null);
   const openIndex = Math.max(0, visible.findIndex((p) => p.id === open));
-  const crowded = visible.length > SHELF;
-  // Too many for one shelf: show the ones around the open cartridge.
-  const start = crowded
-    ? Math.min(Math.max(0, openIndex - Math.floor(SHELF / 2)), visible.length - SHELF)
-    : 0;
-  const onShelf = crowded ? visible.slice(start, start + SHELF) : visible;
+  const n = visible.length;
+  const crowded = n > SHELF;
+  // With too many for one shelf it turns into a ring around the open
+  // cartridge: each one sits at its distance from it, from -n/2 to n/2, so
+  // stepping past the last brings the first in from the right with no jump.
+  const place = (i: number) => {
+    if (!crowded) return i;
+    const d = (((i - openIndex) % n) + n) % n;
+    return d > n / 2 ? d - n : d;
+  };
+  const half = Math.floor(SHELF / 2);
+  const step = (by: number) => setOpenId(visible[(openIndex + by + n) % n].id);
 
   const filters = [
     {
@@ -107,39 +113,56 @@ export default function ProjectsSection({
         </div>
       }
     >
-      {/* With every project the shelf shows a window that moves with the arrows. */}
-      {crowded && (
-        <div className="mb-3 hidden items-center justify-end gap-2 lg:flex">
-          <span className="label-mono mr-2">
-            {String(openIndex + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
-          </span>
-          {[-1, 1].map((step) => (
-            <button
-              key={step}
-              type="button"
-              onClick={() => setOpenId(visible[(openIndex + step + visible.length) % visible.length].id)}
-              aria-label={
-                step < 0
-                  ? isEs ? "Proyecto anterior" : "Previous project"
-                  : isEs ? "Proyecto siguiente" : "Next project"
-              }
-              className={button.icon}
-            >
-              {step < 0 ? <ChevronLeft size={18} aria-hidden="true" /> : <ChevronRight size={18} aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
-      )}
-      <ul className="flex flex-col gap-2 lg:h-[min(78svh,640px)] lg:flex-row">
-        {/* Phones list every project; desktop shows the shelf's window. */}
+      <div className="mb-4 hidden items-center justify-end gap-1 lg:flex">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label={isEs ? "Proyecto anterior" : "Previous project"}
+          className="group grid h-9 w-9 place-items-center rounded-full text-muted transition-colors duration-300 hover:text-ink cursor-pointer"
+        >
+          <ArrowLeft
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="transition-transform duration-500 ease-soft group-hover:-translate-x-0.5"
+          />
+        </button>
+        <span className="label-mono w-16 text-center tabular-nums" aria-live="polite">
+          {String(openIndex + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+        </span>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={isEs ? "Proyecto siguiente" : "Next project"}
+          className="group grid h-9 w-9 place-items-center rounded-full text-muted transition-colors duration-300 hover:text-ink cursor-pointer"
+        >
+          <ArrowRight
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="transition-transform duration-500 ease-soft group-hover:translate-x-0.5"
+          />
+        </button>
+      </div>
+      <ul
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            step(e.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
+        className="flex flex-col gap-2 lg:-mr-2 lg:h-[min(78svh,640px)] lg:flex-row lg:gap-0"
+      >
+        {/* Phones list every project; desktop shows the shelf around the open one. */}
         {visible.map((p, i) => (
           <Cartridge
             key={p.id}
             project={p}
             index={i}
-            total={visible.length}
+            total={n}
             isOpen={open === p.id}
-            offShelf={!onShelf.includes(p)}
+            place={place(i) + n}
+            offShelf={Math.abs(place(i)) > half && crowded}
             onToggle={() => setOpenId(p.id)}
             onOpen={() => onOpenProject(p)}
             isEs={isEs}
@@ -156,6 +179,7 @@ function Cartridge({
   index,
   total,
   isOpen,
+  place,
   offShelf,
   onToggle,
   onOpen,
@@ -165,7 +189,9 @@ function Cartridge({
   index: number;
   total: number;
   isOpen: boolean;
-  /** Outside the shelf's current window: hidden on desktop. */
+  /** Order on the desktop shelf. */
+  place: number;
+  /** Too far from the open one: folded away on desktop. */
   offShelf: boolean;
   onToggle: () => void;
   onOpen: () => void;
@@ -178,9 +204,15 @@ function Cartridge({
 
   return (
     <li
-      className={`relative overflow-hidden rounded-[22px] transition-[flex-grow,box-shadow,background-color] duration-[900ms] ease-soft lg:min-w-0 lg:basis-0 ${
-        isOpen ? "bg-ink shadow-lift lg:grow-[12]" : "bg-surface shadow-hair hover:bg-paper lg:grow"
-      } ${offShelf ? "lg:hidden" : ""}`}
+      style={{ "--place": place } as React.CSSProperties}
+      aria-hidden={offShelf || undefined}
+      className={`relative overflow-hidden rounded-[22px] transition-[flex-grow,margin,opacity,visibility,box-shadow,background-color] duration-[800ms] ease-soft lg:order-[var(--place)] lg:min-w-0 lg:basis-0 ${
+        isOpen ? "bg-ink shadow-lift" : "bg-surface shadow-hair hover:bg-paper"
+      } ${
+        offShelf
+          ? "lg:invisible lg:mr-0 lg:grow-0 lg:opacity-0"
+          : `lg:mr-2 ${isOpen ? "lg:grow-[12]" : "lg:grow"}`
+      }`}
     >
       {/* The spine: number, grip, title on a sticker and a plus. */}
       <button
