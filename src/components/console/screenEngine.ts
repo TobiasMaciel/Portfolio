@@ -493,8 +493,6 @@ export class ScreenEngine {
       drawSprite(ctx, BALL, { "#": C.ink }, Math.round(bx), Math.round(by), false, 2);
       if (f > 16) {
         if (f % 6 < 4) centered(ctx, text[0], 18, C.ink, 3);
-        centered(ctx, text[1], 112, C.mid);
-        centered(ctx, text[2], 122, C.mid);
       }
     } else if (egg.kind === "clapper") {
       // Film strip edges with moving sprocket holes.
@@ -530,9 +528,7 @@ export class ScreenEngine {
         }
       } else {
         if (f % 6 < 4) centered(ctx, text[0], 34, C.ink, 3);
-        drawSprite(ctx, POPCORN, { "#": C.ink }, 71, 62, false, 2);
-        centered(ctx, text[1], 90, C.mid);
-        centered(ctx, text[2], 102, C.mid);
+        drawSprite(ctx, POPCORN, { "#": C.ink }, 71, 70, false, 2);
       }
     } else if (egg.kind === "code") {
       // A terminal typing a few lines.
@@ -612,9 +608,9 @@ export class ScreenEngine {
 }
 
 const EGG_TEXT: Record<EggKind, { es: string[]; en: string[] }> = {
-  ball: { es: ["GOOOL!", "FUTBOL TODA", "LA SEMANA"], en: ["GOAL!", "FOOTBALL ALL", "WEEK LONG"] },
-  clapper: { es: ["ACCION!", "FANATICO", "DEL CINE"], en: ["ACTION!", "MOVIE", "BUFF"] },
-  code: { es: ["> NPM RUN DEV", "HOLA, MUNDO!", "PROGRAMAR ES", "MI JUEGO FAVORITO"], en: ["> NPM RUN DEV", "HELLO, WORLD!", "CODING IS MY", "FAVOURITE GAME"] },
+  ball: { es: ["GOOOL!"], en: ["GOAL!"] },
+  clapper: { es: ["ACCION!"], en: ["ACTION!"] },
+  code: { es: ["> NPM RUN DEV", "HOLA, MUNDO!"], en: ["> NPM RUN DEV", "HELLO, WORLD!"] },
   cartridge: { es: ["NUEVO JUEGO", "JUGADOR 1", "LISTO"], en: ["NEW GAME", "PLAYER 1", "READY"] },
 };
 
