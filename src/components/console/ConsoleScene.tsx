@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, RoundedBox } from "@react-three/drei";
-import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
@@ -123,11 +123,12 @@ function settle(angles: number[]) {
     angles[i] += out(i) * by;
     moved[i] = true;
   };
-  for (let pass = 0; pass < 30; pass++) {
+  // Enough passes to always finish: a charm can need over 0.6 rad of push.
+  for (let pass = 0; pass < 200; pass++) {
     let clean = true;
     angles.forEach((a, i) => {
       if (hitsShell(i, a)) {
-        nudge(i, 0.02);
+        nudge(i, 0.01);
         clean = false;
       }
     });
@@ -138,8 +139,8 @@ function settle(angles: number[]) {
       const gap = (CHARMS[i].w + CHARMS[j].w) * CHARM_SCALE * 0.92;
       if (Math.hypot(bx - ax, by - ay) < gap) {
         // Push whichever of the pair is on the outside; the middle pair splits.
-        if (out(i) < 0) nudge(i, 0.02);
-        if (out(j) > 0) nudge(j, 0.02);
+        if (out(i) < 0) nudge(i, 0.01);
+        if (out(j) > 0) nudge(j, 0.01);
         clean = false;
       }
     }
@@ -187,9 +188,12 @@ export default function ConsoleScene({ active = true, ...props }: SceneProps) {
   return (
     <Canvas
       camera={{ position: [0, 0, 11], fov: 30 }}
-      dpr={[1, 2]}
-      gl={{ alpha: true, antialias: true }}
-      frameloop={active ? "always" : "never"}
+      // Sharp on retina screens without paying for 3x phones.
+      dpr={[1, 1.75]}
+      gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+      // Frames are drawn only when something moves (see invalidate() calls),
+      // and never while the console is off screen.
+      frameloop={active ? "demand" : "never"}
       // Vertical swipes keep scrolling the page; horizontal drags spin the console.
       style={{ touchAction: "pan-y" }}
     >
@@ -226,6 +230,7 @@ function Rig({
   // When each charm was last clicked (seconds), read by its own animation.
   const pulses = useRef<number[]>(CHARMS.map(() => -10));
   const { viewport } = useThree();
+  const invalidate = useThree((state) => state.invalidate);
 
   const vh = viewport.height;
   const scale = Math.min(1, (vh - 1.5) / TOTAL_H, viewport.width / 4.2);
@@ -249,6 +254,16 @@ function Rig({
     lastX: 0,
     lastT: 0,
   });
+
+  // Any input can start something moving: draw a frame and let the frame loop
+  // keep going until everything has settled again.
+  useEffect(() => {
+    const wake = () => invalidate();
+    const events = ["pointermove", "pointerdown", "pointerup", "keydown", "keyup"] as const;
+    // Capture phase: the console stops its key events from bubbling.
+    events.forEach((e) => window.addEventListener(e, wake, { passive: true, capture: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, wake, { capture: true }));
+  }, [invalidate]);
 
   useEffect(() => {
     const st = s.current;
@@ -319,6 +334,7 @@ function Rig({
       c.v += 2.5 * Math.sign(CHARMS[i].splay);
     }
     onEgg?.(CHARMS[i].kind);
+    invalidate();
   };
 
   useFrame((state, delta) => {
@@ -347,11 +363,22 @@ function Rig({
       st.swing = THREE.MathUtils.clamp(st.swing + st.swingV * dt, -0.12, 0.12);
 
       // The charms hang from the ring and lag behind the swing and the spin.
+      // Each one springs toward where it would hang, kept clear of the shell
+      // and its neighbours, so at rest it sits still against them.
       const lag = -st.swing * 1.4 - THREE.MathUtils.clamp(st.ryV * 0.04, -0.6, 0.6);
+      const goals = CHARMS.map((c) => c.splay + lag);
+      settle(goals);
       st.charms.forEach((c, i) => {
         const rest = CHARMS[i].splay;
-        c.v += ((rest + lag - c.a) * 45 - c.v * 3) * dt;
+        c.v += ((goals[i] - c.a) * 45 - c.v * 3) * dt;
         c.a = THREE.MathUtils.clamp(c.a + c.v * dt, rest - 0.9, rest + 0.9);
+        // Within a degree of rest and barely moving: settle exactly there, or
+        // the spring and the collisions trade a sub-pixel wobble forever and
+        // the scene never stops drawing.
+        if (Math.abs(goals[i] - c.a) < 0.02 && Math.abs(c.v) < 0.5) {
+          c.a = goals[i];
+          c.v = 0;
+        }
         c.twistV += (-c.twist * 25 - c.twistV * 2.5 + st.ryV * 0.5) * dt;
         c.twist += c.twistV * dt;
       });
@@ -362,10 +389,25 @@ function Rig({
         const c = st.charms[i];
         c.a = angles[i];
         const out = Math.sign(CHARMS[i].splay) || 1;
-        if (moved && c.v * out < 0) c.v *= -0.25;
+        if (moved && c.v * out < 0) c.v = 0;
       });
     }
     st.lastPx = px;
+
+    // Keep drawing only while something is still visibly moving.
+    const hold2 = st.hover ? 0.25 : 1;
+    const still =
+      !st.dragging &&
+      !st.grab &&
+      Math.abs(st.target - st.ry) < 1e-4 &&
+      Math.abs(st.ryV) < 1e-3 &&
+      Math.abs(px * 0.18 * hold2 - st.tiltY) < 1e-4 &&
+      Math.abs(-py * 0.08 * hold2 - st.tiltX) < 1e-4 &&
+      (reducedMotion ||
+        (Math.abs(st.swing) < 1e-4 &&
+          Math.abs(st.swingV) < 1e-3 &&
+          st.charms.every((c) => Math.abs(c.v) < 1e-3 && Math.abs(c.twistV) < 1e-3 && Math.abs(c.twist) < 1e-4)));
+    if (!still) state.invalidate();
 
     swing.current?.rotation.set(st.tiltX, 0, st.swing);
     spin.current?.rotation.set(0, st.ry + st.tiltY, 0);
@@ -417,7 +459,10 @@ function Rig({
           </group>
         </group>
       </group>
+      {/* Rendered once: a soft blob under a gently swinging console reads the
+          same, and it saves a depth pass and two blur passes every frame. */}
       <ContactShadows
+        frames={1}
         position={[0, -vh / 2 + 0.5, 0]}
         opacity={0.3}
         blur={2.8}
@@ -434,26 +479,51 @@ function darken(hex: string, amount: number) {
   return "#" + new THREE.Color(hex).lerp(target, Math.abs(amount)).getHexString();
 }
 
+// Metal parts share one material per colour instead of one each.
+const metals = new Map<string, THREE.MeshStandardMaterial>();
+function metal(color: string) {
+  let m = metals.get(color);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color, metalness: 1, roughness: 0.25 });
+    metals.set(color, m);
+  }
+  return m;
+}
+
 function MetalMaterial({ color }: { color: string }) {
-  return <meshStandardMaterial color={color} metalness={1} roughness={0.25} />;
+  return <primitive object={metal(color)} attach="material" />;
+}
+
+/** Many identical beads drawn in a single call. */
+function Beads({ positions, radius, color }: { positions: [number, number, number][]; radius: number; color: string }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const geo = useMemo(() => new THREE.SphereGeometry(radius, 12, 8), [radius]);
+  useEffect(() => () => geo.dispose(), [geo]);
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const m = new THREE.Matrix4();
+    positions.forEach((p, i) => mesh.setMatrixAt(i, m.makeTranslation(p[0], p[1], p[2])));
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, [positions]);
+  return <instancedMesh ref={ref} args={[geo, metal(color), positions.length]} />;
 }
 
 /** Ball chain hanging straight down from the top of the view to the pivot. */
 function Chain({ length, color }: { length: number; color: string }) {
   const count = Math.max(2, Math.ceil(length / BEAD));
-  const geo = useMemo(() => new THREE.SphereGeometry(0.045, 12, 8), []);
-  useEffect(() => () => geo.dispose(), [geo]);
+  const positions = useMemo(
+    () => Array.from({ length: count }, (_, i) => [0, 0.04 + i * BEAD, 0] as [number, number, number]),
+    [count],
+  );
   return (
     <group>
       <mesh position={[0, length / 2, 0]}>
         <cylinderGeometry args={[0.012, 0.012, length, 6]} />
         <MetalMaterial color={color} />
       </mesh>
-      {Array.from({ length: count }, (_, i) => (
-        <mesh key={i} geometry={geo} position={[0, 0.04 + i * BEAD, 0]}>
-          <MetalMaterial color={color} />
-        </mesh>
-      ))}
+      <Beads positions={positions} radius={0.045} color={color} />
     </group>
   );
 }
@@ -476,18 +546,18 @@ function SplitRing({ color }: { color: string }) {
 
 /** Short bead chain from the bottom of the split ring down to the body's lug. */
 function Connector({ color }: { color: string }) {
-  const top = RING_Y - RING_R - 0.06;
-  const bottom = LUG_Y + 0.2;
-  const count = Math.max(2, Math.round((top - bottom) / BEAD));
-  const geo = useMemo(() => new THREE.SphereGeometry(0.04, 12, 8), []);
-  useEffect(() => () => geo.dispose(), [geo]);
+  const positions = useMemo(() => {
+    const top = RING_Y - RING_R - 0.06;
+    const bottom = LUG_Y + 0.2;
+    const count = Math.max(2, Math.round((top - bottom) / BEAD));
+    return Array.from(
+      { length: count + 1 },
+      (_, i) => [0, top - ((top - bottom) * i) / count, 0] as [number, number, number],
+    );
+  }, []);
   return (
     <group>
-      {Array.from({ length: count + 1 }, (_, i) => (
-        <mesh key={i} geometry={geo} position={[0, top - ((top - bottom) * i) / count, 0]}>
-          <MetalMaterial color={color} />
-        </mesh>
-      ))}
+      <Beads positions={positions} radius={0.04} color={color} />
       {/* Small ring linking the beads to the lug. */}
       <mesh position={[0, LUG_Y + 0.1, 0]}>
         <torusGeometry args={[0.09, 0.022, 10, 28]} />
@@ -548,21 +618,25 @@ function Charm({ color, pulses, index }: CharmProps & { color: string }) {
   }, [color]);
   useEffect(() => () => sticker.dispose(), [sticker]);
 
-  useFrame(() => {
+  useFrame((state) => {
     const p = since(pulses, index, 0.5);
+    if (p < 1) state.invalidate();
     hop.current?.position.setY(-0.33 + Math.sin(p * Math.PI) * 0.06);
   });
 
   return (
     <group ref={hop} position={[0, -0.33, 0]}>
       <RoundedBox args={[0.34, 0.42, 0.08]} radius={0.03} smoothness={3}>
+        {/* Glossy translucent acrylic. Real transmission would re-render the
+            whole scene every frame for a 2 cm charm. */}
         <meshPhysicalMaterial
           color={color}
-          transmission={0.75}
-          thickness={0.4}
+          transparent
+          opacity={0.88}
           roughness={0.12}
-          ior={1.45}
           clearcoat={1}
+          clearcoatRoughness={0.08}
+          specularIntensity={1}
         />
       </RoundedBox>
       {[1, -1].map((side) => (
@@ -609,8 +683,9 @@ function BallCharm({ pulses, index }: CharmProps) {
   );
   useEffect(() => () => skin.dispose(), [skin]);
 
-  useFrame(() => {
+  useFrame((state) => {
     const p = since(pulses, index, 0.6);
+    if (p < 1) state.invalidate();
     // Two shrinking bounces.
     const b = Math.abs(Math.sin(p * Math.PI * 2)) * (1 - p) * 0.09;
     ball.current?.position.setY(-0.27 + b);
@@ -681,8 +756,9 @@ function ClapperCharm({ pulses, index }: CharmProps) {
     [stripes, slate],
   );
 
-  useFrame(() => {
+  useFrame((state) => {
     const p = since(pulses, index, 0.7);
+    if (p < 1) state.invalidate();
     // Rests a little open; on a click it opens wide, then claps shut and settles.
     const open = p < 0.3 ? 0.22 + (p / 0.3) * 0.45 : p < 0.45 ? 0.67 * (1 - (p - 0.3) / 0.15) : 0.22 * ((p - 0.45) / 0.55);
     arm.current?.rotation.set(0, 0, open);
@@ -742,8 +818,9 @@ function KeycapCharm({ accent, pulses, index }: CharmProps & { accent: string })
   );
   useEffect(() => () => legend.dispose(), [legend]);
 
-  useFrame(() => {
+  useFrame((state) => {
     const p = since(pulses, index, 0.35);
+    if (p < 1) state.invalidate();
     const d = Math.sin(p * Math.PI);
     cap.current?.scale.set(1 + d * 0.04, 1 + d * 0.04, 1 - d * 0.35);
   });
@@ -938,14 +1015,19 @@ function Screen({ engine, bezel }: { engine: ScreenEngine; bezel: string }) {
   }, []);
   useEffect(() => () => texture.dispose(), [texture]);
 
-  const acc = useRef(0);
   const material = useRef<THREE.MeshBasicMaterial>(null);
-  useFrame((_, delta) => {
-    acc.current += Math.min(delta, 0.25);
-    while (acc.current >= TICK) {
-      acc.current -= TICK;
+  const invalidate = useThree((state) => state.invalidate);
+  // The LCD runs at its own 12 Hz, independent of the render loop, and only
+  // asks for a frame when it has something new to show.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
       engine.tick();
-    }
+      if (engine.dirty) invalidate();
+    }, TICK * 1000);
+    return () => window.clearInterval(timer);
+  }, [engine, invalidate]);
+  useFrame(() => {
     if (engine.dirty) {
       engine.draw(ctx);
       const map = material.current?.map;
@@ -1130,12 +1212,14 @@ function Pressable(props: {
 }) {
   const ref = useRef<THREE.Group>(null);
   const amt = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
   const { id, pressed, onButton, position, depth } = props;
   useFrame((_, dt) => {
     if (!ref.current) return;
     const target = pressed.current?.[id] ? 1 : 0;
     amt.current += (target - amt.current) * (1 - Math.exp(-dt * 35));
     ref.current.position.z = position[2] - amt.current * depth;
+    if (Math.abs(target - amt.current) > 1e-3) invalidate();
   });
   return (
     <group
