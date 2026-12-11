@@ -14,7 +14,17 @@ import Section, { ArrowIcon } from "@/components/ui/Section";
 /** Cartridges that fit on the shelf at once; with more, it becomes a ring. */
 const SHELF = 9;
 
-const FEATURED_IDS = ["muro", "sunline", "checkpnt", "dosel", "datebox", "elepad", "cubesat", "sgi"];
+const FEATURED_IDS = [
+  "muro",
+  "sunline",
+  "tarjeta-roja",
+  "checkpnt",
+  "dosel",
+  "deuce",
+  "datebox",
+  "elepad",
+  "cubesat",
+];
 
 /**
  * A shelf of game cartridges, one per project, standing side by side with the

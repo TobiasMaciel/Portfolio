@@ -52,7 +52,8 @@
       "/proyectos/muro/muro-2.webp",
       "/proyectos/muro/muro-3.webp",
       "/proyectos/muro/muro-4.webp"
-    ]
+    ],
+    "demo": "https://muro.asymmetric.com.ar/"
   },
   {
     "id": "sunline",
@@ -112,6 +113,62 @@
       "/proyectos/sunline/sunline-3.webp",
       "/proyectos/sunline/sunline-4.webp",
       "/proyectos/sunline/sunline-5.webp"
+    ],
+    "demo": "https://sunline.asymmetric.com.ar/"
+  },
+  {
+    "id": "tarjeta-roja",
+    "period": {
+      "es": "Noviembre 2026",
+      "en": "November 2026"
+    },
+    "title": {
+      "es": "Tarjeta Roja",
+      "en": "Tarjeta Roja"
+    },
+    "subtitle": {
+      "es": "Hackathon Argentina Space 2026 · Track Qualydata Streaming",
+      "en": "Argentina Space 2026 Hackathon · Qualydata Streaming track"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "Plataforma federal para bloquear en vivo transmisiones piratas de fútbol: cada pedido llega al juez de turno, que aprueba desde el celular, y la orden sale a todos los proveedores de internet.",
+      "en": "A federal platform to block pirate football streams live: each request reaches the judge on duty, who approves from their phone, and the order goes out to every internet provider."
+    },
+    "description": {
+      "es": "Hecha para la Hackathon Argentina Space en Salta. Ante cada transmisión pirata detectada, Tarjeta Roja arma un expediente con evidencia verificable (marca de agua, servidor, IP y sitios que la comparten), se lo notifica al juez de turno y registra su decisión firmada. Después envía la orden a cada proveedor en el tipo de bloqueo que acepta, sigue la confirmación, reintenta si falla, levanta los bloqueos por IP al terminar el partido y deja una auditoría que no se puede alterar.",
+      "en": "Built for the Argentina Space Hackathon in Salta. For each pirate stream detected, Tarjeta Roja builds a case with verifiable evidence (watermark, server, IP and the sites sharing it), notifies the judge on duty and records their signed decision. It then sends the order to every provider in the kind of block it accepts, tracks confirmation, retries on failure, lifts IP blocks when the match ends and keeps an audit log that cannot be tampered with."
+    },
+    "bullets": {
+      "es": [
+        "Sala de control en tiempo real con eventos SSE: expedientes, órdenes por proveedor, alertas y auditoría encadenada con hashes.",
+        "Consola del juez pensada para el celular, con aprobación firmada y cambio de turno a mitad del partido.",
+        "Motor de reglas en Python con FastAPI que bloquea por dominio cuando la IP es compartida, para no afectar sitios legítimos.",
+        "Registro público de transparencia y expediente imprimible, con un modo demostración que funciona sin servidor."
+      ],
+      "en": [
+        "A real-time control room over SSE: cases, orders per provider, alerts and a hash-chained audit log.",
+        "A phone-first judge console with signed approval and a shift change mid-match.",
+        "A Python rules engine on FastAPI that blocks by domain when the IP is shared, so legitimate sites are not hit.",
+        "A public transparency log and a printable case file, with a demo mode that runs without a server."
+      ]
+    },
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI"
+    ],
+    "github": "https://github.com/Asymmetric-Devs/hackaton-qualydata-streaming",
+    "images": [
+      "/proyectos/tarjeta-roja/tarjeta-roja-1.webp",
+      "/proyectos/tarjeta-roja/tarjeta-roja-2.webp",
+      "/proyectos/tarjeta-roja/tarjeta-roja-3.webp"
     ]
   },
   {
@@ -247,6 +304,68 @@
       "/proyectos/dosel/dosel-2.webp",
       "/proyectos/dosel/dosel-3.webp",
       "/proyectos/dosel/dosel-4.webp"
+    ],
+    "demo": "https://ideathon-hedera.vercel.app/",
+    "video": "https://www.youtube.com/watch?v=Uxa_8bNBiZ4"
+  },
+  {
+    "id": "deuce",
+    "period": {
+      "es": "Desde agosto 2026",
+      "en": "Since August 2026"
+    },
+    "title": {
+      "es": "Deuce",
+      "en": "Deuce"
+    },
+    "subtitle": {
+      "es": "Asymmetric Devs",
+      "en": "Asymmetric Devs"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "summary": {
+      "es": "Plataforma para que los clubes de tenis armen torneos en minutos: inscripciones por link, cuadro automático, canchas y cobros con Mercado Pago.",
+      "en": "A platform for tennis clubs to set up tournaments in minutes: sign-ups by link, automatic draws, courts and payments with Mercado Pago."
+    },
+    "description": {
+      "es": "Deuce resuelve la operación de los torneos de tenis en clubes de Argentina, sin planillas ni grupos de WhatsApp. El organizador arma el torneo en un asistente de cuatro pasos, comparte un link donde cada jugador elige categoría y paga la seña, y genera el cuadro con cabezas de serie y byes. Después se programan canchas y horarios, y cada resultado actualiza solo el cuadro público. Lo desarrollamos en equipo y está en producción.",
+      "en": "Deuce runs tennis tournaments for clubs in Argentina, with no spreadsheets or WhatsApp groups. The organizer sets up the tournament in a four-step wizard, shares a link where each player picks a category and pays the deposit, and generates the draw with seeds and byes. Courts and times are then scheduled, and each result updates the public draw on its own. We built it as a team and it is in production."
+    },
+    "bullets": {
+      "es": [
+        "App con Next.js, React y TypeScript, con Drizzle sobre PostgreSQL en Supabase y login con Better Auth.",
+        "Cobros con Mercado Pago como marketplace: OAuth por club, webhooks y liquidación idempotente de cada pago.",
+        "Dominio con tests para el cuadro, los marcadores y la programación de canchas.",
+        "Seguridad: RLS en todas las tablas, rate limiting persistente, CSP y tokens de pago cifrados."
+      ],
+      "en": [
+        "An app with Next.js, React and TypeScript, Drizzle on PostgreSQL in Supabase and login with Better Auth.",
+        "Payments with Mercado Pago as a marketplace: per-club OAuth, webhooks and idempotent settlement of each payment.",
+        "A tested domain for draws, scores and court scheduling.",
+        "Security: RLS on every table, persistent rate limiting, CSP and encrypted payment tokens."
+      ]
+    },
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "Drizzle",
+      "Better Auth",
+      "Mercado Pago",
+      "Zod",
+      "Docker"
+    ],
+    "demo": "https://deuce.asymmetric.com.ar/",
+    "images": [
+      "/proyectos/deuce/deuce-1.webp",
+      "/proyectos/deuce/deuce-2.webp",
+      "/proyectos/deuce/deuce-3.webp"
     ]
   },
   {
@@ -324,7 +443,8 @@
       "/proyectos/datebox/datebox-3.webp",
       "/proyectos/datebox/datebox-4.webp"
     ],
-    "googleplay": "https://play.google.com/store/apps/details?id=datebox.com.ar"
+    "googleplay": "https://play.google.com/store/apps/details?id=datebox.com.ar",
+    "demo": "https://datebox.com.ar/"
   },
   {
     "id": "elepad",
@@ -696,7 +816,8 @@
     "images": [
       "/proyectos/sobra/sobra-1.webp",
       "/proyectos/sobra/sobra-2.webp"
-    ]
+    ],
+    "demo": "https://ideathon-agro-9u3t-flax.vercel.app/"
   },
   {
     "id": "f1-strategist",
