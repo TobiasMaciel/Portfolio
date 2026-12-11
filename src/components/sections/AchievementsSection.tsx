@@ -181,7 +181,7 @@ function Card({
 
   return (
     <li
-      className={`flex h-[clamp(300px,44svh,380px)] w-[min(86vw,520px)] shrink-0 snap-center flex-col justify-between rounded-[28px] bg-surface p-6 shadow-hair transition-all duration-700 ease-soft lg:w-[clamp(380px,38vw,540px)] ${
+      className={`flex min-h-[clamp(300px,44svh,380px)] w-[min(86vw,520px)] shrink-0 snap-center flex-col justify-between rounded-[28px] bg-surface p-6 shadow-hair transition-all duration-700 ease-soft lg:h-[clamp(300px,44svh,380px)] lg:w-[clamp(380px,38vw,540px)] ${
         active ? "-translate-y-3 shadow-lift" : ""
       }`}
     >
@@ -236,21 +236,21 @@ function Card({
         </div>
         <p
           aria-hidden="true"
-          className={`shrink-0 text-[clamp(64px,8vw,112px)] font-bold leading-[0.8] tracking-[-0.06em] transition-colors duration-700 ease-soft ${
+          className={`shrink-0 ${big.sup ? "text-[clamp(64px,8vw,112px)]" : "text-[clamp(44px,5vw,72px)]"} font-bold leading-[0.8] tracking-[-0.06em] transition-colors duration-700 ease-soft ${
             active ? "text-accent" : "text-ink"
           }`}
         >
           {big.n}
-          <sup className="ml-0.5 align-top text-[0.32em] tracking-normal">{big.sup}</sup>
+          {big.sup && <sup className="ml-0.5 align-top text-[0.32em] tracking-normal">{big.sup}</sup>}
         </p>
       </div>
     </li>
   );
 }
 
-/** The big figure on a card: the place won ("1°") or, failing that, the year. */
+/** The big figure on a card: the place won ("1°") or, failing that, the full year. */
 function headline(a: AchievementItem): { n: string; sup: string } {
   const m = a.title.match(/(\d+)\s*(?:\.?\s*(?:er|ro|do|º|°)|st|nd|rd|th)\b/i);
   if (m) return { n: m[1], sup: "°" };
-  return { n: a.year.slice(2), sup: "’" };
+  return { n: a.year, sup: "" };
 }
