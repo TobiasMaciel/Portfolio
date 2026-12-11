@@ -870,7 +870,12 @@
       "Vitest"
     ],
     "github": "https://github.com/TobiasMaciel/f1-tech-challenge",
-    "images": []
+    "images": [
+      "/proyectos/f1/f1-1.webp",
+      "/proyectos/f1/f1-2.webp",
+      "/proyectos/f1/f1-3.webp",
+      "/proyectos/f1/f1-4.webp"
+    ]
   },
   {
     "id": "mlp-ia",
