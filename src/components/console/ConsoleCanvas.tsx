@@ -104,6 +104,26 @@ export default function ConsoleCanvas({
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // Start the scene once the page has loaded and the browser is idle: it
+  // blocks the main thread for a moment, so it waits for the loader to leave.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const go = () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => setMounted(true), { timeout: 2000 });
+      } else timer = setTimeout(() => setMounted(true), 300);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
+    };
+  }, []);
+
   // Stop rendering while the console is off screen.
   useEffect(() => {
     const el = root.current;
@@ -176,14 +196,16 @@ export default function ConsoleCanvas({
       onPointerDown={() => root.current?.focus({ preventScroll: true })}
       className={`select-none outline-none ${className}`}
     >
-      <ConsoleScene
-        engine={engine}
-        pressed={pressed}
-        onButton={onButton}
-        reducedMotion={reducedMotion}
-        active={inView}
-        onEgg={onEgg}
-      />
+      {mounted && (
+        <ConsoleScene
+          engine={engine}
+          pressed={pressed}
+          onButton={onButton}
+          reducedMotion={reducedMotion}
+          active={inView}
+          onEgg={onEgg}
+        />
+      )}
       <p className={`label-mono pointer-events-none ${hintClassName}`}>
         {focused
           ? es

@@ -2,8 +2,9 @@
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, RoundedBox } from "@react-three/drei";
-import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
+import { markConsoleReady } from "@/components/fx/lenisStore";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   SCREEN_H,
@@ -185,6 +186,8 @@ const TICK = 1 / 12;
 const TAU = Math.PI * 2;
 
 export default function ConsoleScene({ active = true, ...props }: SceneProps) {
+  // Nothing is drawn until the shaders are compiled (see Warmup).
+  const [ready, setReady] = useState(false);
   return (
     <Canvas
       camera={{ position: [0, 0, 11], fov: 30 }}
@@ -193,9 +196,13 @@ export default function ConsoleScene({ active = true, ...props }: SceneProps) {
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       // Frames are drawn only when something moves (see invalidate() calls),
       // and never while the console is off screen.
-      frameloop={active ? "demand" : "never"}
+      frameloop={active && ready ? "demand" : "never"}
       // Vertical swipes keep scrolling the page; horizontal drags spin the console.
-      style={{ touchAction: "pan-y" }}
+      style={{
+        touchAction: "pan-y",
+        opacity: ready ? 1 : 0,
+        transition: "opacity 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
     >
       <ambientLight intensity={0.45} />
       <directionalLight position={[3, 5, 6]} intensity={1.3} />
@@ -207,8 +214,47 @@ export default function ConsoleScene({ active = true, ...props }: SceneProps) {
         <Lightformer intensity={0.5} position={[0, -2, -7]} scale={[10, 10, 1]} />
       </Environment>
       <Rig {...props} colors={props.colors ?? DEFAULT_COLORS} />
+      <Warmup ready={ready} onReady={() => setReady(true)} />
     </Canvas>
   );
+}
+
+/**
+ * Compiles every shader in the background before the first frame. Drawing
+ * right away makes the GPU compile them all at once, which froze the page
+ * (scrolling included) for several seconds on the first visit.
+ */
+function Warmup({ ready, onReady }: { ready: boolean; onReady: () => void }) {
+  const { gl, scene, camera, invalidate } = useThree();
+
+  useEffect(() => {
+    let cancelled = false;
+    gl.compileAsync(scene, camera)
+      .catch(() => {})
+      .then(() => {
+        if (!cancelled) onReady();
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Only once, for the scene as first mounted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Changing the frameloop draws nothing by itself: ask for the first frame,
+  // then tell the page once it is on screen.
+  useEffect(() => {
+    if (!ready) return;
+    let id = requestAnimationFrame(() => {
+      invalidate();
+      id = requestAnimationFrame(() => {
+        id = requestAnimationFrame(markConsoleReady);
+      });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [ready, invalidate]);
+
+  return null;
 }
 
 /**
