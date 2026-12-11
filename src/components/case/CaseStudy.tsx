@@ -6,10 +6,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   FileText,
   Maximize2,
+  Play,
 } from "lucide-react";
 import type { ExperienceItem, Project } from "@/types";
 import Lightbox from "@/components/Lightbox";
@@ -424,7 +426,7 @@ function ProjectCase({
               <StackList items={p.stack} isEs={isEs} tone="neutral" />
             </div>
           </section>
-          {(p.github || p.report || p.googleplay) && (
+          {(p.github || p.report || p.googleplay || p.demo || p.video) && (
             <section className="flex flex-col gap-3">
               {p.googleplay && (
                 <a
@@ -435,6 +437,18 @@ function ProjectCase({
                 >
                   <TechIcon name="Google Play" size={16} />
                   {isEs ? "Descargar en Google Play" : "Get it on Google Play"}
+                </a>
+              )}
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noopener noreferrer" className={button.primary}>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                  {isEs ? "Ver la demo en vivo" : "Open the live demo"}
+                </a>
+              )}
+              {p.video && (
+                <a href={p.video} target="_blank" rel="noopener noreferrer" className={button.secondary}>
+                  <Play size={16} aria-hidden="true" />
+                  {isEs ? "Ver el video" : "Watch the video"}
                 </a>
               )}
               {p.github && (

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, FileText, Images, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, FileText, Images, Play, Plus } from "lucide-react";
 import type { Project } from "@/types";
 import StackList from "@/components/ui/StackList";
 import { GitHubIcon } from "@/components/ui/icons";
@@ -279,6 +279,30 @@ function Cartridge({
                   {isEs ? "Ver proyecto" : "View project"}
                   <ArrowIcon />
                 </button>
+                {p.demo && (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${isEs ? "Demo en vivo de" : "Live demo of"} ${p.title}`}
+                    title={isEs ? "Demo en vivo" : "Live demo"}
+                    className={button.icon}
+                  >
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                )}
+                {p.video && (
+                  <a
+                    href={p.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${isEs ? "Video de" : "Video of"} ${p.title}`}
+                    title="Video"
+                    className={button.icon}
+                  >
+                    <Play size={18} aria-hidden="true" />
+                  </a>
+                )}
                 {p.github && (
                   <a
                     href={p.github}
