@@ -53,7 +53,8 @@
       "/proyectos/muro/muro-3.webp",
       "/proyectos/muro/muro-4.webp"
     ],
-    "demo": "https://muro.asymmetric.com.ar/"
+    "demo": "https://muro.asymmetric.com.ar/",
+    "video": "https://www.youtube.com/watch?v=OtH_VHyNo-k"
   },
   {
     "id": "sunline",
@@ -114,7 +115,8 @@
       "/proyectos/sunline/sunline-4.webp",
       "/proyectos/sunline/sunline-5.webp"
     ],
-    "demo": "https://sunline.asymmetric.com.ar/"
+    "demo": "https://sunline.asymmetric.com.ar/",
+    "video": "https://www.youtube.com/watch?v=2HhNLwvqZBk"
   },
   {
     "id": "tarjeta-roja",

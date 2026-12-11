@@ -73,7 +73,14 @@
       "/logros/rally-2026/2.jpg",
       "/logros/rally-2026/3.jpg"
     ],
-    "isAchievement": true
+    "isAchievement": true,
+    "link": {
+      "url": "https://www.youtube.com/watch?v=qxmAHWDdtBQ",
+      "label": {
+        "es": "Ver el video",
+        "en": "Watch the video"
+      }
+    }
   },
   {
     "id": "aws-desarrolla",
