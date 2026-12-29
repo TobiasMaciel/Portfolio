@@ -1,5 +1,6 @@
 import {
   siAngular,
+  siAppstore,
   siAnthropic,
   siArduino,
   siChakraui,
@@ -145,6 +146,7 @@ const icons: Record<string, SimpleIcon> = {
   "Google Gemini AI": siGooglegemini,
   "Google Gemini": siGooglegemini,
   "Google Play": siGoogleplay,
+  "App Store": siAppstore,
   MCP: siModelcontextprotocol,
   WhatsApp: siWhatsapp,
   Scrum: siScrumalliance,

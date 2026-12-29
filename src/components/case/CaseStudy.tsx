@@ -426,8 +426,19 @@ function ProjectCase({
               <StackList items={p.stack} isEs={isEs} tone="neutral" />
             </div>
           </section>
-          {(p.github || p.report || p.googleplay || p.demo || p.video) && (
+          {(p.github || p.report || p.appstore || p.googleplay || p.demo || p.video) && (
             <section className="flex flex-col gap-3">
+              {p.appstore && (
+                <a
+                  href={p.appstore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={button.primary}
+                >
+                  <TechIcon name="App Store" size={16} />
+                  {isEs ? "Descargar en App Store" : "Download on the App Store"}
+                </a>
+              )}
               {p.googleplay && (
                 <a
                   href={p.googleplay}

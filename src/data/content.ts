@@ -29,6 +29,7 @@ export function getProjects(lang: Language): Project[] {
     stack: p.stack ?? [],
     github: p.github,
     googleplay: p.googleplay,
+    appstore: "appstore" in p ? p.appstore : undefined,
     demo: "demo" in p ? p.demo : undefined,
     video: "video" in p ? p.video : undefined,
     images: p.images?.map(withBasePath) ?? [],

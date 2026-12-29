@@ -10,6 +10,7 @@ export interface Project {
   stack: string[];
   github?: string;
   googleplay?: string;
+  appstore?: string;
   /** Live site of the project. */
   demo?: string;
   /** Video presentation, usually on YouTube. */

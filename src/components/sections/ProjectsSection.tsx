@@ -16,6 +16,7 @@ const SHELF = 9;
 
 const FEATURED_IDS = [
   "muro",
+  "rivly",
   "sunline",
   "tarjeta-roja",
   "checkpnt",
@@ -322,6 +323,16 @@ function Cartridge({
                     className={button.icon}
                   >
                     <GitHubIcon size={18} />
+                  </a>
+                )}
+                {p.appstore && (
+                  <a
+                    href={p.appstore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={button.secondary}
+                  >
+                    App Store
                   </a>
                 )}
                 {p.googleplay && (

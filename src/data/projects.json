@@ -57,6 +57,79 @@
     "video": "https://www.youtube.com/watch?v=OtH_VHyNo-k"
   },
   {
+    "id": "rivly",
+    "period": {
+      "es": "Desde diciembre 2026",
+      "en": "Since December 2026"
+    },
+    "title": {
+      "es": "Rivly",
+      "en": "Rivly"
+    },
+    "subtitle": {
+      "es": "Proyecto personal",
+      "en": "Personal project"
+    },
+    "role": {
+      "es": "Desarrollador Full Stack y Mobile",
+      "en": "Full Stack and Mobile Developer"
+    },
+    "summary": {
+      "es": "App social de retos entre amigos: cada uno entra con fichas, sube una prueba y el grupo vota si cumplió. En desarrollo para iOS y Android.",
+      "en": "A social app for challenges between friends: everyone joins with coins, uploads proof and the group votes on whether they did it. In development for iOS and Android."
+    },
+    "description": {
+      "es": "Rivly convierte los \"¿a que no te animás?\" de un grupo de amigos en un juego. Alguien propone un reto, como correr 5 km o aprobar un final, y cada uno entra con fichas. Quien dice que cumplió sube una prueba, el resto vota el veredicto y el premio se reparte entero. Las fichas no son plata ni se cambian por dinero. Hay un reto relámpago por día, rachas y temporadas mensuales con campeón. Es un proyecto propio de punta a punta: producto, marca, app y API. Está en desarrollo.",
+      "en": "Rivly turns a friend group's dares into a game. Someone proposes a challenge, like running 5 km or passing an exam, and everyone joins with coins. Whoever says they did it uploads proof, the rest vote on the verdict and the whole prize is shared out. Coins are not money and cannot be cashed out. There is a daily flash challenge, streaks and monthly seasons with a champion. It is my own project end to end: product, brand, app and API. It is in development."
+    },
+    "bullets": {
+      "es": [
+        "Desarrollé la app móvil con React Native, Expo Router y Reanimated: grupos, retos, pruebas con foto o video, veredicto, temporadas y resumen del día.",
+        "Construí la API con Hono como monolito modular hexagonal, con un contrato en Zod y OpenAPI y un cliente tipado para la app.",
+        "Llevé las fichas en un libro mayor de doble entrada sobre PostgreSQL, para que cada reparto cierre exacto.",
+        "Sumé eventos en vivo por SSE y tareas programadas con Graphile Worker para los cierres de votación, los retos diarios y las temporadas.",
+        "Separé las reglas del juego (reparto, votación, plazos) en un paquete propio con tests, y la API se prueba contra un PostgreSQL real con Testcontainers.",
+        "Diseñé la marca: un logo de cejas y ojos que cambia de expresión, la guía visual y las piezas para las tiendas en español e inglés."
+      ],
+      "en": [
+        "Built the mobile app with React Native, Expo Router and Reanimated: groups, challenges, photo or video proof, verdicts, seasons and a daily recap.",
+        "Built the API with Hono as a hexagonal modular monolith, with a Zod and OpenAPI contract and a typed client for the app.",
+        "Kept coins in a double-entry ledger on PostgreSQL, so every payout adds up exactly.",
+        "Added live events over SSE and scheduled jobs with Graphile Worker for vote closings, daily challenges and seasons.",
+        "Split the game rules (payouts, voting, deadlines) into their own tested package, and the API is tested against a real PostgreSQL with Testcontainers.",
+        "Designed the brand: a logo of eyebrows and eyes that changes expression, the visual guide and store assets in Spanish and English."
+      ]
+    },
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "TanStack Query",
+      "Hono",
+      "Node.js",
+      "PostgreSQL",
+      "Drizzle",
+      "Zod",
+      "OpenAPI",
+      "Better Auth",
+      "Docker",
+      "Turborepo",
+      "pnpm",
+      "Vitest",
+      "Astro",
+      "GitHub Actions"
+    ],
+    "images": [
+      "/proyectos/rivly/rivly-banner.webp",
+      "/proyectos/rivly/rivly-1.webp",
+      "/proyectos/rivly/rivly-2.webp",
+      "/proyectos/rivly/rivly-3.webp",
+      "/proyectos/rivly/rivly-4.webp",
+      "/proyectos/rivly/rivly-5.webp",
+      "/proyectos/rivly/rivly-6.webp"
+    ]
+  },
+  {
     "id": "sunline",
     "period": {
       "es": "Noviembre 2026",
@@ -389,12 +462,12 @@
       "en": "Full Stack and Mobile Developer"
     },
     "summary": {
-      "es": "App para organizar salidas en grupo: coordina horarios, recomienda planes locales con IA y guarda los recuerdos compartidos. Publicada en Google Play.",
-      "en": "App to organize group outings: it syncs schedules, recommends local plans with AI and keeps shared memories. Live on Google Play."
+      "es": "App para organizar salidas en grupo: coordina horarios, recomienda planes locales con IA y guarda los recuerdos compartidos. Disponible en App Store y Google Play.",
+      "en": "App to organize group outings: it syncs schedules, recommends local plans with AI and keeps shared memories. Available on the App Store and Google Play."
     },
     "description": {
-      "es": "Datebox resuelve algo que todos conocemos: ponerse de acuerdo para salir. El grupo comparte sus horarios y gustos, vota entre opciones y la app recomienda actividades de la zona. Después de cada salida, los momentos quedan en un álbum compartido. Desarrollé el producto completo junto a mi equipo: la app para Android e iOS, la API, el motor de recomendación, la carga automática de eventos, el panel para comercios y el pipeline que publica todo en las tiendas.",
-      "en": "Datebox solves something everyone knows: agreeing on when and where to go out. The group shares its schedules and tastes, votes between options and the app recommends nearby activities. After each outing, the moments are saved in a shared album. I built the whole product with my team: the Android and iOS app, the API, the recommendation engine, automatic event ingestion, the business dashboard and the pipeline that ships everything to the stores."
+      "es": "Datebox resuelve algo que todos conocemos: ponerse de acuerdo para salir. El grupo comparte sus horarios y gustos, vota entre opciones y la app recomienda actividades de la zona. Después de cada salida, los momentos quedan en un álbum compartido. Desarrollé el producto completo junto a mi equipo: la app para Android e iOS, la API, el motor de recomendación, la carga automática de eventos, el panel para comercios y el pipeline que publica todo en las tiendas. Ya está disponible en App Store y Google Play.",
+      "en": "Datebox solves something everyone knows: agreeing on when and where to go out. The group shares its schedules and tastes, votes between options and the app recommends nearby activities. After each outing, the moments are saved in a shared album. I built the whole product with my team: the Android and iOS app, the API, the recommendation engine, automatic event ingestion, the business dashboard and the pipeline that ships everything to the stores. It is available on the App Store and Google Play."
     },
     "bullets": {
       "es": [
@@ -443,9 +516,13 @@
       "/proyectos/datebox/datebox-1.webp",
       "/proyectos/datebox/datebox-2.webp",
       "/proyectos/datebox/datebox-3.webp",
-      "/proyectos/datebox/datebox-4.webp"
+      "/proyectos/datebox/datebox-4.webp",
+      "/proyectos/datebox/datebox-5.webp",
+      "/proyectos/datebox/datebox-6.webp",
+      "/proyectos/datebox/datebox-7.webp"
     ],
     "googleplay": "https://play.google.com/store/apps/details?id=datebox.com.ar",
+    "appstore": "https://apps.apple.com/ar/app/datebox/id6808026175",
     "demo": "https://datebox.com.ar/"
   },
   {
